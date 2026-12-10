@@ -1,8 +1,8 @@
 {
   "repository": "Frameleaf/frameleaf-app",
-  "sourceCommit": "690124054893a289644dc84f8d6b6ce4a600cc8a",
+  "sourceCommit": "d3853dcb177fadc6a19b003131a3f5525810f114",
   "sourcePath": "packaging/nas",
-  "managerRelease": "manager-v1.3.7",
-  "applicationSourceCommit": "690124054893a289644dc84f8d6b6ce4a600cc8a",
-  "applicationRelease": "frameleaf-v1.3.7"
+  "managerRelease": "manager-v1.3.10",
+  "applicationSourceCommit": "89c93b572313576db19163ae09b92ace1d35d9b5",
+  "applicationRelease": "frameleaf-v1.3.9"
 }
