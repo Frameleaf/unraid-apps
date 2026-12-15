@@ -51,6 +51,8 @@ NODE_PATH="$work/app-source/manager/node_modules" \
 cp "$work"/out/unraid/{README.md,ca_profile.xml,LICENSE} .
 cp "$work/out/unraid/templates/frameleaf-manager.xml" templates/
 cp "$work"/app-out/unraid/templates/{frameleaf-server,frameleaf-ml}.xml templates/
+# The database template ships from the release after it was added; older releases have none.
+[ ! -f "$work/app-out/unraid/templates/frameleaf-postgres.xml" ] || cp "$work/app-out/unraid/templates/frameleaf-postgres.xml" templates/
 cp "$work/out/manager-manifest.json" "$work/app-out/nas-manifest.json" "$work/source/cosign.pub" .
 jq -n --arg commit "$commit" --arg tag "$tag" --arg appCommit "$app_commit" --arg appTag "$app_tag" \
   '{repository: "Frameleaf/frameleaf-app", sourceCommit: $commit, sourcePath: "packaging/nas", managerRelease: $tag,
