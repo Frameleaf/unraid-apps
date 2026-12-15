@@ -56,6 +56,9 @@ jq -n --arg commit "$commit" --arg tag "$tag" --arg appCommit "$app_commit" --ar
   '{repository: "Frameleaf/frameleaf-app", sourceCommit: $commit, sourcePath: "packaging/nas", managerRelease: $tag,
     applicationSourceCommit: $appCommit, applicationRelease: $appTag}' \
   > catalog-source.json
+# The changelog Community Applications shows comes from the GitHub release notes of the last 60 days.
+gh api --paginate --slurp "repos/$source_repo/releases?per_page=100" > "$work/releases.json"
+node scripts/changes.cjs "$work/releases.json"
 git add -A
 git ls-files | grep -Ev '^(SHA256SUMS|\.github/.*|scripts/.*)$' | sort | xargs shasum -a 256 > SHA256SUMS
 echo "tag=$tag" >> "${GITHUB_OUTPUT:-/dev/null}"
