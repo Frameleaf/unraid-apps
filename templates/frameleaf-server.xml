@@ -42,4 +42,548 @@ Before starting, create a fresh Frameleaf PostgreSQL 19 database on the framelea
   <Config Name="Database password" Target="DB_PASSWORD" Default="" Description="Use the same generated secret configured in PostgreSQL" Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="Machine learning" Target="FRAMELEAF_MACHINE_LEARNING_ENABLED" Default="" Description="Set false when no ML service is installed; leave blank for local, custom or remote ML" Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="Machine learning URL" Target="FRAMELEAF_MACHINE_LEARNING_URL" Default="http://frameleaf-ml:3003" Description="Optional ML container on the frameleaf network" Type="Variable" Display="advanced" Required="false" Mask="false">http://frameleaf-ml:3003</Config>
+  <Changes>### 1.3.14 (2026-12-15)
+- **Browse and Work:** a Comfortable layout in the View menu shows whole photos in rows at their own shape, with some portraits, videos and favourites spanning two rows.
+- **Manager:** starting Frameleaf now switches machine learning to the graphics chosen with `MANAGER_ML_ACCELERATION`, or to a card added since setup, instead of keeping the image picked at setup.
+- **Unraid:** the Frameleaf template has a **Machine learning graphics** setting to choose CPU, NVIDIA, AMD or Intel for machine learning.
+
+### 1.3.13 (2026-12-15)
+- **People and albums:** hide several people at once, sort every album, and the People page remembers how you sorted it.
+- **Comfortable layout:** a new switch in the View menu of Browse and Work lays photos out at their own shape in even rows, with the odd portrait, video or favourite spanning two rows. It is kept per device and Reset view turns it off.
+- **Search:** find albums and pets by name, get answers for names, places, dates, favourites and ratings, see a clear message when nothing matches, and trashed items stay out of Frameleaf Assistant.
+- **Sharing:** shared links show your server's logo, a link's description and what visitors uploaded; shared albums are listed and the album photos go into is named.
+- **Trash:** saved links that were deleted now show in the Trash, where you can restore or delete them.
+- **Photo and video editing:** the editor saves only real changes, revert and save work on HDR photos and on versions made in another app, everyone sees the saved version in its own shape, and simple video edits like rotation no longer fail.
+- **Clients:** finished email campaigns page, a question before voiding an invoice, shoots follow their gallery, and clear messages that say what is missing and how to fix it.
+- **Automations and background work:** automations ask for a name and an action and start at once, paused work is never shown as running, and old failures clear once the work succeeds.
+- **Manager:** setup no longer looks stuck on Memory, and the upload folder leads to Storage with settings that match.
+- **Fixes:** a PIN is asked for before anything is locked, new uploads show at once, one-click downloads keep the file's name, dates and days left read correctly, pinch zoom works, XMP sidecars are replaced beside the photo, imports ask for a JSON export, and many smaller layout and wording fixes.
+
+### 1.3.12 (2026-12-13)
+- **HDR photos are on for everyone:** iPhone HDR photos (HEIC), Ultra HDR JPEGs and HDR AVIFs now show, edit and export in HDR on every server, with no setting to turn on. Photos already in your library get their HDR copies in the background over the next nightly runs. Edits imported from Lightroom sidecars render in HDR; darktable edits on an HDR photo are kept with the version but not applied, because darktable history only renders on RAW originals. Servers with 8 GB of memory or more now give image processing 3 GB per worker instead of 1 GB, so 24-megapixel iPhone photos can be edited and exported in HDR; smaller servers keep 1 GB.
+- **Sharing:** share an album together with its sub-albums (including ones added later), add whole albums to a shared space, and find everything shared in one Shared section in the sidebar.
+- **Finding photos:** a quick filters row with a whole-library date chart, your chosen buttons and pinned searches.
+- **Fixes:** picker lists in dialogs open under their field and can be clicked; your own photos sync to your devices first; Buddy Backup captures and restores albums nested at any depth.
+
+### 1.3.11 (2026-12-12)
+- **Concurrent CoreML Desktop AI runtime (catalogue epoch 31):** adds profiles for the new concurrent CoreML accelerated desktop runtime (`172bdf68`) used by Frameleaf Desktop 1.3.7+, enabling concurrent same-model inference, Apple Neural Engine / FP16 fast prediction in production, and higher sidecar concurrency.
+- **Library, People &amp; Tidy:** adds daily Rewind, cleanup queues and clutter lanes (Tidy), bird and wildlife recognition, Family tree view, Family feed, partner sharing controls, culling eye chips and closed-eye rejection, Legacy contact web flows, SmugMug import, and Assistant action cards with undo.
+- **Studio, Sharing &amp; Web:** adds Studio over plain HTTP, Frame mode for tablets and browsers, album text cards, title typography and movie-of-original import tools, shared link view/download counts, resumable large web uploads, and paged Downloads controls.
+- **Security &amp; reliability:** remediates CodeQL findings, patches vulnerable dependencies across server and integrations, fixes asset/exif lock ordering, undated local-day handling, found-file/upload fixes, fullsize thumbnail fallbacks for Bearer-auth clients, and Manager thumbnail moves.
+
+### 1.3.10 (2026-12-10)
+- **Direct-mode Desktop worker readiness:** recognizes Frameleaf Desktop 1.3.6+ workers running in direct zero-qualification mode as ready in Computers status and ML job routing instead of marking them "Not answering".
+- **Web UI and performance improvements:** includes the workspace switcher, status popover, visual query sparkline, eye-lock compare, magnetic scrubber, spoken-words video overlay toggle, faster Settings Overview and Library analytics loading, and crash-free switching between database settings and a config file.
+
+### 1.3.9 (2026-12-10)
+- **Desktop AI direct-mode runtime catalogue (epoch 29):** adds approved desktop model catalogue profiles for the direct zero-qualification CPU (`ea52acac2c`) and accelerated (`da044eba26`) runtime sources and extends model key equivalence across description runtime revisions so Frameleaf Desktop 1.3.6 can run direct AI processing cleanly.
+
+### 1.3.8 (2026-12-10)
+- **Automations (FL-1971, FL-1972, FL-1973, FL-1974, FL-1975):** build branching automations with If / otherwise and Choose a path in the Advanced editor; trigger on a named face, a favourite, or an album add; and run actions for library edits, sharing, messages, locations, presets, Boards, and Cloud backup.
+- **Household accounts and groups (FL-777, FL-805, FL-814, FL-833, FL-856):** create household groups to share albums and spaces together, set up child and guest accounts with guardians, quotas, and end dates, link a recognized person to a household account to share their photos, and name a Legacy contact with a waiting period.
+- **Family feed and upload links (FL-861, FL-887):** follow new shared photos, comments, likes, and emoji reactions in Family feed, and create upload-only links with expiry dates, upload limits, optional uploader names, and an activity log.
+- **Large-library performance (FL-1993, FL-1996):** faster library setup, timeline loading, virtualized Trash, Places, and Boards grids, coalesced and batched ML requests, direct desktop ML worker pipelines, faster importers and backups, and optional cached category storage breakdown.
+- **Reliability and security hardening (FL-1990, FL-1996):** fixes for back-channel OIDC logout, household group detail loading, Family feed space routing and query performance, Legacy contact child-account protections, Desktop ML lock ordering, ML DirectML/MIGraphX/OpenVINO/Qwen stability, Studio stereo audio downmix, and Manager Server Backup symlink and path safety.
+
+### 1.3.7 (2026-12-08)
+- **Automations (FL-1969, FL-1970):** automations have their own page in the main menu with a simple card editor: when it runs, which photos, extra conditions and what to do, with a live count of matching photos. Start from a template gallery, match photos by what they look like, and run a switched-off automation once on your existing library. Your existing workflows open and keep working.
+- **Boards albums in Photos (FL-1986):** a new setting under Your preferences shows your Boards albums and the items in them in Photos too. Trashing one of those items from Photos leaves it in Boards.
+- **Saved creator items (FL-1980):** a video, pin or photo saved from two playlists, boards or albums now shows in each of them, in its own place.
+- **Signed-in downloads on NAS shares (FL-1961):** X downloads that use your sign-in work again on shares, such as Unraid, that change folder permissions.
+- **iCloud Shared Albums (FL-1956):** Shared Albums now come in on large libraries whose first full sync was still running.
+- **Videos from iCloud and Library care (FL-1983, FL-1985):** videos are encoded from their final place in your library, so the encode no longer fails after the file is moved.
+- **Tidy up (FL-1984):** Screenshots no longer suggests photos with people in them. Earlier suggestions of that kind are cleared.
+- **Eagle import (FL-1987):** importing from a server folder waits while your library is busy instead of stopping, and says so if it stays busy.
+
+### 1.3.6 (2026-12-07)
+- **iCloud Photos albums (FL-1951, FL-1952, FL-1954):** albums inside folders now sync, iCloud's album order, photo order and album covers carry over, and album changes arrive with each sync instead of a full re-listing.
+- **iCloud Shared Albums (FL-1956):** Shared Albums made on iOS 27 or later, ones you own or joined, sync as albums in your iCloud collection, marked Shared. If you leave one or it ends, everything stays and the album says it's no longer shared in iCloud. Older Shared Albums don't sync.
+- **iCloud photo details (FL-1953):** captions, titles, location, time zone, keywords and ratings come across with each photo.
+- **iCloud Shared Library (FL-1957, FL-1963):** Details shows who added each Shared Library photo, also on the photo you kept after merging duplicates when only the merged-away copy came from iCloud. Show in timeline is back in the More menu.
+- **iCloud duplicates (FL-1958):** after you merge duplicates, iCloud album changes to the merged-away copy go to the photo you kept. Most detail changes follow too, unless the kept photo has its own iCloud link; its own date always stays.
+- **iCloud sync progress (FL-1955):** the sync shows your iCloud library's totals while it runs, and Media Types come from each photo.
+- **Eagle import (FL-1959):** importing from a server folder lets you browse the whole server disk.
+- **Plainer app (FL-1960):** clearer wording, tidier menus and iCloud settings, easier ways between pages, and right-click works on album cards inside albums and collections.
+- **Boards (FL-1961):** X downloads and Follows use your X sign-in.
+- **Browser extension (FL-1962):** one click saves the video or post you're on, or follows the profile or channel and checks it hourly for new posts; click twice to choose first.
+- **Boards creator pages (FL-1966):** a creator's page now reads like the platform they post on.
+- **Desktop workers (FL-1967):** a desktop worker renews its qualification without testing the model again.
+
+### 1.3.5 (2026-12-06)
+- **Burst stacks (FL-953):** bursts and quick retakes stack themselves, with the best frame on top. Unstack a photo and it stays apart. New accounts start with it on; others are asked once.
+- **Favorites (FL-786):** the Favorites page has Yours and Shared with you.
+- **Albums (FL-869, FL-881, FL-846, FL-1944):** put photos in your own order, add text cards, move items to another album, hand an album to someone else, and get a clear message when added items were already there.
+- **Add to my library (FL-837):** save photos from a shared album, space or link into your own library.
+- **Shared spaces (FL-794):** editors can name people and change dates, places and descriptions, with undo.
+- **People (FL-874, FL-934):** sort people into categories on the People page, the person page and in search, and leave a folder out of face recognition.
+- **Sharing (FL-865, FL-1871):** people lists show only people you already share with, and members no longer see each other's email addresses.
+- **Folders and Duplicate review (FL-1907):** both load more as you scroll, so large folders and long reviews open quickly.
+- **Map and places (FL-987):** city, region and country show in your language.
+- **Studio (FL-1556, FL-1557, FL-1560, FL-1542, FL-1543):** every transition and grade renders in HDR, timecode settings and source timecode, and imported editor projects keep their project file and find carried videos in your library.
+- **Assistant (FL-965):** can move items to Locked, share with a partner and make a movie, after you confirm.
+- **Google Drive (FL-974):** on Frameleaf Cloud, pick Drive items in Google's own picker.
+- **Colours (FL-955):** Suggest colours anyway reaches Frameleaf Cloud.
+- **iCloud Photos (FL-1939):** large files no longer stall the sync, and a stuck sync says where it stopped.
+- **Library growth (FL-1455):** rebuilt months are marked on the chart.
+- **Reverse proxy (FL-962):** Frameleaf can run under a sub-path such as example.com/photos.
+- **Timeline (FL-1817):** the timeline does less work when nothing changed.
+- **Look and feel (FL-1913, FL-1816, FL-1947):** more breathing room across the app.
+- **Frameleaf Manager (FL-973, FL-1752, FL-1111):** updates check only what changed in your library and offer Go back if a problem shows up afterwards, a reconnected drive clears its warning, and the Gallery import preview matches what Manager checks.
+
+### 1.3.4 (2026-12-05)
+- **Generate (FL-945, FL-1903):** the editor's Generate panel can describe a change, extend the frame, relight or change the sky, and move someone in from another photo. Each try is a new version beside the original. Tries you don't save are removed and the version from before is put back, by the server too if the tab was closed.
+- **Generative edits (FL-823, FL-871, FL-906):** made on this server's machine learning worker, or on Frameleaf Cloud with an AI Wallet estimate you confirm first. A paid Cloud result waits for you to save or discard it; a try left unsaved for a day is removed.
+- **Redact (FL-828):** a pen hides faces, number plates and text in a saved version.
+- **Spoken-words search (FL-1900, FL-1901):** saved Creators videos keep their captions and chapters, and Library search finds words in those captions.
+- **Albums (FL-1899):** Hide details folds the album header, and the album remembers it.
+- **Server Backup in Frameleaf Manager (FL-1895, FL-1663):** Manager now shows Server Backup on every Docker install. It backs up the folders you pick on your server to Frameleaf Cloud on a schedule, restores by date, keeps a recovery kit, can restore a whole server onto a new machine, and deletes backups only after a 30-day hold. Built over earlier releases in FL-1663: FL-1664, FL-1665, FL-1666, FL-1667, FL-1668, FL-1669, FL-1670, FL-1672, FL-1673, FL-1675, FL-1676, FL-1677, FL-1679, FL-1689, FL-1690, FL-1692, FL-1694, FL-1695, FL-1696, FL-1697 and FL-1711. See the [Server Backup guide](https://frameleaf.app/docs/cloud/server-backup/).
+- **iCloud Photos (FL-1893, FL-1894):** Frameleaf asks Apple before calling a photo deleted in iCloud, and downloads keep going after a slow listing.
+- **Background work (FL-1902):** finished jobs are cleaned up again.
+
+### 1.3.3 (2026-12-03)
+- **iCloud Photos (FL-1888):** the sync starts again when its download folder's permissions or owner were changed. Frameleaf only needs to be able to write to the folder, and if it can't, it now says so instead of asking for a restart.
+- **Backup reminders (FL-1887):** "Your library is not backed up yet" no longer shows until Cloud Backup or Buddy Backup is turned on.
+- **RAW editor (FL-1889, FL-1890, FL-1891):** previews after the first one render about twice as fast, Exposure and Saturation change on screen the moment the slider moves, and a white balance change no longer turns the photo blue first.
+- **Sidebar options (FL-1886):** Tools &amp; sidebar can add Best Photos, hide other sidebar entries and show recent, all or shared albums. Import is back in Settings. An administrator can set the server's own logo for the top bar and the sign-in page.
+- **Frameleaf Manager (FL-1885):** updates download from Docker Hub, with GitHub's registry as the fallback.
+
+### 1.3.2 (2026-12-02)
+- **Pets, one animal at a time (FL-1880):** pet recognition now finds each cat, dog, bird and horse in a photo and compares each one on its own, so a photo of two pets gets a suggestion for each, and matches are better with fewer named photos. On Pets, a suggestion shows the animal outlined on its photo and a close-up beside the question. Other species, locked photos, Frameleaf Cloud and Frameleaf Desktop keep the whole-photo comparison. Photos are looked at again the next time pet recognition runs.
+- **Documents album (FL-1878):** the Documents album takes pages of text, not any photo that happens to have a word in it.
+- **iCloud Photos (FL-1877):** your consent choices save while a sync is still listing the library.
+- **Sidebar settings (FL-1879):** the preview under Your sidebar is the sidebar the Library shows.
+- **Today (FL-1883):** the first memory in the Today row keeps its width on days with many memories.
+- **RAW editor (FL-1884):** the preview renders at preview size.
+
+### 1.3.1 (2026-11-30)
+- **Albums in the sidebar (FL-1836):** the sidebar lists every album again, nested as on the Albums page, below Pinned and Recent. Drag an album to reorder it or put it inside another, and drag photos from the library onto any album. A pinned album opens to show the albums inside it.
+- **Quieter drives (FL-1873):** the weekly file checks and the nightly scans finish much sooner on a large library and no longer keep every drive busy for hours. If you switch the weekly untracked-files check off, nothing on the schedule looks for stray photos; Scan again still does.
+- **iCloud Photos on a large library (FL-1874):** a sync no longer stops because one photo could not be downloaded, and photos already imported stay imported instead of showing as waiting again; any that an earlier version left waiting are put right at the next sync. A photo deleted from iCloud is now told apart from iCloud being unreachable, a busy iCloud is waited out without stopping the sync, and each stop is written to the server log with its reason. After the first full listing, a sync asks iCloud only for what changed, so a library of hundreds of thousands of photos is no longer listed again every night.
+
+### 1.3.0 (2026-11-29)
+- **Albums (FL-1836, FL-1837, FL-1838, FL-1840, FL-1841, FL-1843):** one Albums page with Group by, and Pinned and Recent in the sidebar. Choose which folders become albums, see the folders inside an album, and drag photos onto a sidebar album. A photo shows once with its versions behind it, and imports remember their albums after you rename, merge or delete them.
+- **Studio (FL-1562, FL-1819, FL-1822):** the editor's panels, timeline, colour tools and keyframes have a new layout, with Basic and Advanced views, Audio, Captions, Transcript and Restore tabs, title styles, your own fonts and transition sounds.
+- **Dates and people (FL-864, FL-941, FL-1803, FL-1813, FL-1814):** date a photo or person to a month or around a year, record a date of passing, keep private notes on a person, and find everyone in one person picker.
+- **Finding your way around (FL-1806 to FL-1812, FL-1815, FL-1823):** one Import page, one Library care page, settings grouped into You, Library and Server, one Share dialog, and dialogs that open ready to type in.
+- **Sharing and downloads (FL-826, FL-832, FL-922, FL-940):** choose original, high-quality JPEG or web size when you download, set a default expiry for new shared links, choose which duplicate to suggest keeping, and see the Nothing lost page in Library care.
+- **Slideshows (FL-1832, FL-1833, FL-1834):** full screen on every iPad browser, a tap hides the controls, and slideshows start and repeat from the right photo.
+- **Faster (FL-1788 to FL-1802, FL-1804, FL-1826, FL-1827):** large albums, people, shared links, duplicates, memories and settings load less at a time, pages keep their place, and Best Photos scores in the background without scoring a photo twice.
+- **AI models (FL-1825, FL-1830, FL-1831, FL-1835, FL-1839):** models download from Frameleaf's own Hugging Face organisation, with an optional key in Settings for faster downloads.
+- **Manager (FL-1732, FL-1780, FL-1782, FL-1784, FL-1828, FL-1849):** delete a recovery point, put thumbnails in any folder you choose, and keep working when another app can write to Frameleaf's folders. Writes no longer stall while background work runs, and interrupted updates, backups and moves recover on their own.
+- **Reliability (FL-1716, FL-1717, FL-1724, FL-1779, FL-1824, FL-1862, FL-1863, FL-1864, FL-1867):** iCloud downloads run many at a time again, Boards downloads wait out a busy library, video playback copies find a working graphics card, and Frameleaf only says it is waiting for a drive when a photo is offline. Interrupted model downloads, unsaved settings when you move between areas, and albums with trashed items, motion photos or recovered uploads also work better, and faces follow items into Trash and back.
+- **Sharing, storage and backup (FL-1845, FL-1846, FL-1850, FL-1851, FL-1852):** fixes to shared links and sharing checks, uploads into Locked, the recovery key dialog, storage moves and upload clean-up, backup schedules and snapshot reports, and recovery when the database is briefly unavailable.
+- **Studio saving and exports (FL-1855):** Studio leaves only once your newest edit is saved, long projects keep saving by removing some old autosaves, DaVinci Resolve files import, and exports with many items or very large files finish.
+- **Polish and iCloud (FL-1870):** clearer wording and tidier layouts across the Library, albums, search, sharing, Settings, Studio and Manager; the phone upload menu and Clients pages fit the screen; search looks in all text when smart search is off; invite lists show names, not email addresses; iCloud imports no longer pause between photos at one download at a time.
+
+### 1.2.28 (2026-11-25)
+- **iCloud review you can actually use (FL-1749):** open a photo to see the iCloud copy beside the one in your library, why it needs a look, only the details that differ, and exactly what Accept and Later do. Photos already in your library link by themselves instead of waiting for review, and the rest show a thumbnail.
+- **Locked photos stay private on every screen (FL-1767):** when a photo moves into Locked, only your unlocked sessions see it; your other open windows and devices drop it straight away. Links a former album member made stop working once they leave.
+- **Signing out tells the truth (FL-1771):** if the server can't end your session, Frameleaf keeps you signed in and says so, instead of looking signed out until the next page load. A removed licence takes the supporter badge away.
+- **Imports and libraries (FL-1768, FL-1772):** an unmounted media folder no longer makes your originals look lost, hostile import sources are refused, and library scans and the media sandbox are safer.
+- **Smart search and faces (FL-1773, FL-1774, FL-1775, and the search model staging fix):** custom search models are checked for size before they download, missing search models are fetched when needed, and face models keep working after an update.
+- **Photo descriptions on Frameleaf Desktop (FD-31):** a computer you've approved for AI work can now write photo descriptions, so your server doesn't have to.
+- **Payments, backups and Manager (FL-1769, FL-1770):** a payment event that keeps failing no longer holds back newer payments, and Manager's operations, backups and install checks are sturdier.
+- **Everyday fixes (FL-1776, FL-1777):** partner copies are counted once and finished items are no longer queued again, and the enrichment job has a clearer name.
+- **Behind the scenes (FL-1765, FL-1766):** the database image is based on the official PostgreSQL 19.0, and publishing images resumes after a hiccup.
+
+### 1.2.27 (2026-11-24)
+- **Linked Households (FL-911, FL-952, FL-979, FL-994, FL-998, FL-1012):** link with another Frameleaf household through Frameleaf Cloud, share a space with them, keep your own copy of what they share, and comment or like across households.
+- **Family archive (FL-758, FL-842, FL-923, FL-933, FL-936, FL-955, FL-967):** split a flatbed scan into separate photos, keep the back of a print with its front and search its text, date a photo to a year or a decade, record family relationships, and repair or colourise old photos.
+- **Places and maps (FL-925, FL-949, FL-964, FL-987, FL-999, FL-1019, FL-1027):** import your location history, fill in missing locations with undo, create named places, search the map by place, and see city, region and country names in your language.
+- **More ways to bring photos in (FL-920, FL-944, FL-959, FL-972, FL-974, FL-995, FL-1742, FL-1749, FL-1751, FL-1752):** import from Dropbox, Google Drive, OneDrive, WebDAV and Nextcloud. Noodle Gallery imports bring Spaces, people, favourites and pets, and iCloud hidden photos arrive as Locked.
+- **Frameleaf Desktop makes video playback copies (FL-1758, FL-1759, FL-1761, FL-1762):** choose which approved computers convert videos so they play smoothly.
+- **Everyday improvements (FL-880, FL-926, FL-976, FL-983, FL-1740, FL-1748, FL-1757):** Mother's Day and Father's Day memories, phone notifications through UnifiedPush and ntfy, a filter for photos in more than one album, Inter as the default font, a Back to top button, new-item counts for shared spaces, and one Add to album popup.
+- **Privacy and security (FL-1743, FL-1763, FL-1631 to FL-1636):** album and space members no longer see each other's email address, Locked photos stay out of Memories, connected apps and API keys are better protected, and imported files can no longer reach outside their source folder.
+- **Reliability (FL-57, FL-1741, FL-1755, FL-1763):** a drive that is briefly unavailable no longer makes photos look lost, an unmounted share can no longer send a library to the Trash, long jobs on large libraries keep running, Cloud Backup no longer reports success when nothing was stored, a partial refund no longer reopens a whole invoice, and Boards downloads no longer stall.
+
+### 1.2.26 (2026-11-21)
+- **Video restoration and Smooth motion on Frameleaf Cloud work again (FL-1725):** sending a video to Frameleaf Cloud for restoration or Smooth motion was refused every time. It now goes through. Rotated phone videos, trimmed clips, clips with a changing frame rate and camcorder files are prepared so they come back right, with the sound in step. If Frameleaf Cloud can't do what you picked (4× restoration, or a Smooth motion speed above 120 frames a second), you're told before anything is sent or charged, with the setting that would work.
+- **Desktop helpers (FL-1715):** a desktop that keeps failing on a model stops getting that work sooner, a desktop you pause or close no longer counts as failing, and work handed back by a desktop goes straight to another one.
+- **Follow and download from more sites (FL-1731):** subreddits, RedGIFs, Instagram, TikTok, Tumblr, Vimeo, Twitch, Imgur, Flickr and DeviantArt.
+- **Browser extension 1.2.0 (FL-1729):** keyboard shortcuts, a toolbar badge, right-click Save link and Save selection, and the toolbar opens on video, channel, account and post pages.
+- **Folder albums (FL-838):** turn folder albums on or off from the web, see a preview before you do, and spot folder albums by their badge.
+- **iCloud (sync fixes):** a sync that fails no longer stays stuck. Faster iCloud downloads (FL-1724, up to 100 at a time) move to the next release: the setting already accepts 1 to 100, and this release downloads at most 4 at a time.
+- **Fixes (FL-1726, FL-1727, FL-1721, FL-1722):** landmark cards no longer repeat the same photo, workflow filters show their options properly, and Manager can verify a release built on Frameleaf's own build servers.
+- **Save to Frameleaf 1.2.0 (FL-1729):** keyboard shortcuts open the extension (⌥⇧F or Alt+Shift+F), take a screenshot (⌥⇧S) and save the page as a link (⌥⇧L); change them on your browser's shortcuts page from the extension's Settings. The toolbar button shows how many items are waiting, or "!" when one needs you. Right-click a link to save it without opening it, or select text and right-click to save the page with that text as its note. Connecting to a server on your home network over plain http now works when “Allow a local server without HTTPS” is on.
+- **Follow and download from more sites (FL-1731):** subreddits, RedGIFs, Instagram, TikTok, Tumblr, Vimeo, Twitch, Imgur, Flickr and DeviantArt are recognised. Paste or open a profile, channel or blog to follow it, or a single post, video, clip, image or album to download it. A Twitch channel saves its past broadcasts.
+
+### 1.2.25 (2026-11-20)
+- **Database update (FL-1683):** Frameleaf moves from PostgreSQL 19 RC 1 to the final PostgreSQL 19.0. Update Frameleaf Manager to 1.2.25 first; it copies your database to PostgreSQL 19.0 during the Frameleaf update and keeps the old copy until it succeeds. Plain Docker Compose installs: follow "Moving to a new PostgreSQL build" in the Postgres administration docs before starting the new release.
+- **Back up your whole server to Frameleaf Cloud from Manager (FL-1665, FL-1667, FL-1668, FL-1669, FL-1670, FL-1672, FL-1673, FL-1679, FL-1689, FL-1690, FL-1692, FL-1694, FL-1695, FL-1696, FL-1697):** Manager can back up your photo server, settings and database to Frameleaf Cloud on a schedule, with a speed limit and a time window. A replacement server can restore everything at once from a list of what was protected, or just the files you pick. Every backup includes Manager's settings and your library's backup keys, and runs on your own time zone. A recovery kit, and an optional locked copy of the recovery key in Frameleaf Cloud, get a new server back; it picks up the old server's backup settings. You can disconnect from Frameleaf Cloud or delete this server's backups, with 30 days to change your mind. On HexOS, Server Backup can protect the NAS's own folders. Server Backup uses your server's existing licence. This is an early preview and is switched off unless you turn it on.
+- **Cloud Backup restores by date and folder (FL-1666, FL-1675, FL-1676, FL-1677):** browse a backup as it was on any kept date, restore whole folders or single files, and bring back an earlier version of a file that changed. Uploads can have a speed limit and set hours. File names and contents are encrypted before they leave your server.
+- **Bring video projects from other editors into Studio (FL-1542, FL-1543, FL-1544, FL-1545, FL-1546, FL-1547, FL-1548, FL-1550, FL-1551, FL-1552, FL-1566):** import projects from Premiere Pro, DaVinci Resolve, Final Cut Pro, Avid (AAF), OpenTimelineIO and EDL, with each clip matched to its media. You can also send a project back out to another editor.
+- **Studio (FL-642, FL-1203, FL-1204, FL-1444, FL-1555, FL-1556, FL-1557, FL-1558, FL-1559, FL-1561, FL-1562, FL-1563, FL-1564):** crossfades and curves for sound, sound channel mapping, colour tools (ASC CDL, lift/gamma/gain, hue curves and LUTs kept with the project), HDR-correct transitions and grading, new transitions, markers with notes, fonts kept with the project, and smoother playback of long clips.
+- **Choose what you share with a partner (FL-774, FL-786, FL-837, FL-922):** share only chosen albums, people, folders or dates. Favourite shared photos just for yourself, add photos from a shared album or link to your own library, and give new shared links an expiry date by default.
+- **Albums (FL-838, FL-846, FL-869, FL-881):** an album for each folder in a library, kept in step when the folder changes. Move photos between albums, hand an album to someone else, put photos in your own order and add text cards.
+- **People (FL-874, FL-864, FL-941, FL-1365):** group people as Family, Friends, Work and more, add a date of passing and private notes, and keep archived photos out of People when you choose.
+- **Duplicates and downloads (FL-826, FL-832, FL-1660):** set your own rules for which copy of a duplicate to keep. Frameleaf never suggests keeping a damaged or missing copy over a good one. Downloads can be the original, a full-size JPEG or a smaller web size.
+- **Search and Best Photos (FL-976, FL-1597, FL-1653, FL-1655):** find photos that are in more than one album. Visual search answers quickly on large libraries and shows more than 100 results. Best Photos works with the larger search model.
+- **Eyes in culling (FL-843, FL-863, FL-891):** each face gets eyes-open and sharpness scores, so you can sort by them and filter out closed eyes when picking from a shoot.
+- **More graphics hardware for machine learning (FL-984, FL-997, FL-1001, FL-1715):** smart search and faces can run on an Intel NPU, NVIDIA GPUs on arm64 servers are supported (with an NVIDIA driver that supports CUDA 13), and the Desktop helper can use DirectML on Windows. Desktop helpers set themselves up from the machine learning settings, and several desktops can share the work.
+- **Imports and uploads (FL-797, FL-818, FL-849, FL-1030, FL-1661, FL-1662, FL-1685):** a first iCloud sync starts downloading straight away instead of after listing your whole library, and a sync carries on after an interruption. Lightroom ratings, keywords, captions and collections come across. Large phone videos and CLI uploads pick up where they stopped.
+- **Imported photo times (FL-1683):** photos imported from Photoview, LibrePhotos, Lychee, Nextcloud, pigallery2, Piwigo and PhotoPrism keep their own local time when your server isn't set to UTC, and exact timestamps keep their fractions of a second. Imports no longer stop with a mismatch on those servers.
+- **Bookings (FL-1606):** confirm booking requests from your studio website as they arrive, with an email to the client, and add a Booking section to your website.
+- **Guest selfie search on Frameleaf Cloud by default (FL-1605):** when face recognition is set to use Frameleaf Cloud, a gallery guest's selfie is matched there too, with no extra setting. If you keep your photos at home, guest selfies never go to Frameleaf Cloud.
+- **Library care (FL-977, FL-1362, FL-1378, FL-1674, FL-1680, FL-1686):** file checks pace themselves instead of reading every photo every night. JPEG repair keeps the whole picture, and earlier repairs that cut photos short are made again. Video playback gets a self-test, and failed restore drills tell administrators.
+- **Manager (FL-973, FL-1538):** go back to the version before the last update, with its database.
+- **Fixes (FL-1361, FL-1367, FL-1371, FL-1374, FL-1497, FL-1607, FL-1649, FL-1650, FL-1651, FL-1652, FL-1656, FL-1657, FL-1658, FL-1659, FL-1681, FL-1693, FL-1698, FL-1718, FL-1719, FL-1720, FL-940):** the timeline no longer jumps to another month while photos are processing, and shift-click selects a range from the photo you clicked last. Long videos keep their thumbnail. The import bar counts photos. Activity, Memories and Places load faster and look right. Thumbnails from a folder scan start sooner, BMP colours are right, removing an account no longer fails, and the "Nothing lost" totals show by month and account. Live updates no longer blank Boards and library grids, edited videos keep their edited size, and the years chart fits on phones and counts photos from external libraries. Importing from Eagle lets you browse the server for the library folder, a new album opens as soon as you create it, and the library no longer reloads over and over during an upload.
+
+### 1.2.24 (2026-11-14)
+- **Clients: invoices, deposits and online payment (FL-1081, FL-1041, FL-1037):** connect your studio's payment account through Frameleaf Cloud, send invoices with a deposit, and let clients pay online from a payment link. Unpaid invoices get reminders.
+- **Clients: contracts you can sign online (FL-1076, FL-1079):** make contract templates, send a contract, and your client signs it on a signing page. No outside signing service is needed.
+- **Clients: booking types (FL-1049, FL-1053, FL-1567):** set up the sessions you offer with a length, price, deposit and paid add-ons. Your studio website gets a "Book a session" button with a live total, and booking contacts can be included in email campaigns.
+- **Guest selfie search runs on your computer or Frameleaf Cloud (FL-1058):** a guest's selfie can be matched on the photographer's Desktop helper, or on Frameleaf Cloud when face recognition is set to use it.
+- **Caption several clips on Frameleaf Cloud (FL-1429):** select several clips and caption them together. Each clip shows its own price and is confirmed on its own.
+- **Best Photos learns what looks good (FL-978):** Best Photos uses a learned beauty score from visual search, so its picks are better.
+- **Faster thumbnails and albums (FL-1595, FL-1596):** thumbnails you've already seen show at once without asking the server again, and albums open straight away and then refresh.
+- **Faster timeline on large libraries (FL-820, FL-1592):** only the months that changed are worked out again, so the timeline stays quick on libraries with millions of photos.
+- **Uploads go ahead of imports (FL-1603):** a photo uploaded from your phone or computer no longer waits behind a large folder scan or import. Bulk edits retry once by themselves if something goes wrong, and old read notifications are cleared.
+- **Background work is steadier (FL-1600, FL-1601, FL-1602, FL-1590, FL-1591, FL-1598):** paused jobs stay paused after a retry, queues take turns, duplicate work is skipped, and work recovers on its own after a problem. Finding look-alikes no longer holds up changes to the rest of your library. Buddy Backup locks your library for moments instead of minutes and picks up where it left off after its backup window ends. A large folder's first scan no longer fails partway, a stuck worker restarts by itself, and removing a face while it is being recognised no longer fails.
+- **Setup on a reinstalled server (FL-1589):** setup starts at the admin form instead of skipping past it.
+- **Frameleaf Connect (FL-1514, FL-1517, FL-1519, FL-1520, FL-1521, FL-1522, FL-1580):** Connect gets limited-access grants, file transfers and events, and new apps: n8n, Make, Zapier, Raycast and Obsidian. Connect checks your library's identity before sending a sign-in token.
+- **Lightroom Classic (FL-982):** publish Lightroom Classic collections to Frameleaf albums.
+- **Manager on HexOS (FL-1111):** Manager can use another port when 2282 is taken.
+
+### 1.2.23 (2026-11-14)
+- **The nightly file check reads each photo once (FL-1586):** File checks already reads every original to make sure it isn't damaged, so the nightly health scan no longer reads the same unchanged photos again. It still checks that they are there, and it still reads in full any photo that changed, so your drives do much less reading each night.
+- **Collections and albums that hold albums (FL-1583, FL-1584):** a collection holding albums scrolls, and it can take its cover from one of the albums inside.
+- **Lightroom and darktable edits come across exactly (FL-1569):** imported edit histories are replayed as they were made, not approximated.
+- **Manager on Unraid (FL-1585):** Manager accepts an appdata folder on an Unraid exclusive share.
+- **Desktop AI on Windows (FL-1581):** when the graphics-card check fails on Windows, it now says why.
+
+### 1.2.22 (2026-11-13)
+- **Photos found on the drive, as pictures (FL-1533):** Library care has a new page that shows the files that were on the drive but in nobody's library as a grid of photos, in four lists: Needs you, Put back, Added and Spare copies. Click a photo to see what happened to it, step by step. Another account's photo shows a lock, never its picture. In File checks, "Stray files" is now "Files not in a library", and it shows what became of the files with a "See the photos" button in place of a list of paths.
+- **Undo, and decisions by the group (FL-1537):** a photo that was put back or added can be undone from its page, and its file stays on the drive. Files that need you are grouped so one decision covers them all: choose whose library a folder's photos go to, or add an account's photos over its storage limit this once. Spare copies can be deleted after the photo they copy is read again and opens. A file that is named like a photo but won't open is listed for you instead of being added.
+- **Previews and XMP files are tidied by themselves (FL-1537):** previews for photos that are gone are cleared, and an XMP file beside a photo of the same name is joined to that photo. Neither is listed any more. Two new switches, both on: "Put found photos back by themselves" and "Clear previews for photos that are gone".
+- **Looking for a missing photo's file is much lighter on the drives (FL-1534):** a search reads each file on the drive at most once and remembers what it read, so later searches and the nightly check don't read it again unless it changes. During the nightly scan there is one search at the end instead of a new one every couple of minutes. The full check that reads every original, which used to run in one go each week, is spread out: about one twenty-eighth of the library each night, so every original is still read once every four weeks.
+- **More you can do with found files (FL-1579):** after an Undo, "Sort it again" puts the file through sorting once more. The files that won't open can be downloaded together in one archive with "Download them". An XMP file named `photo.xmp` is joined to `photo.jpg` when only one photo in the folder has that name.
+- **Recognising people is faster (FL-1575):** four faces are recognised at once, without starting duplicate people.
+- **Best Photos picks real photos (FL-53):** tiny solid-colour images are no longer chosen.
+- **A Locked copy counts as a duplicate before upload (FL-1572):** a file whose copy is in Locked is caught before it is sent again in full.
+- **Import your Lightroom and darktable edits (FL-956):** edits kept in XMP files are imported into Develop versions.
+- **Clients: email campaigns (FL-1083):** send email campaigns from Clients, with opt-outs that are always kept.
+- **Clients: guests find their photos with a selfie (FL-1059):** a guest can find themselves in a gallery from one selfie.
+- **Clients fixes (FL-1536, FL-1570, FL-1571, FL-1574):** bulk gallery setup, status and invitation retries; intake credits kept while metadata is read; campaign upgrades in the right order; an old gallery render no longer blocks delivery.
+- **WordPress (FL-1518):** import selected Frameleaf images into WordPress.
+- **Desktop AI on Windows (FL-1535):** the graphics-card runtimes load on Windows (CUDA and OpenVINO), and faces run on CoreML on a Mac.
+
+### 1.2.21 (2026-11-13)
+- **Photos left on the drive are put back by themselves (FL-1532):** when the file check finds a photo or video in Frameleaf's folders that no library lists, it now reads the file once and sorts it. A photo your library listed as missing is joined to its file again, with its albums, people and edits. A photo no library has is added to the library of the account whose folder it is in. A second copy of a photo you already have is left where it is. Nothing is moved, renamed or deleted, and a file that has not changed is never read twice. Files in a folder no account uses, files that can't be read, and photos an account has no room for still wait in the list. The page for reviewing and undoing these comes in a later version.
+- **Edit a photo's title, artist and copyright (FL-932):** set them on one photo or many at once, search by them, and have them written to the photo's XMP file. A Clients shoot can fill them in for you.
+- **See all of a photo's metadata (FL-935):** the viewer has an All metadata panel that shows everything recorded in the photo and its XMP file, with search and copy. Camera, lens and keywords link to a Library search.
+- **Attach or replace a photo's XMP file (FL-939):** upload XMP files with your photos and they are matched by name, or attach or replace one from the viewer.
+- **My style (FL-996):** Frameleaf can learn how you edit from at least 50 of your own edits and apply that look to a shoot or a selection. The style stays on your server and can be forgotten at any time.
+- **Client galleries in bulk (FL-1055):** in Clients, paste a list of people, choose the folders, check each invitation and create all the private galleries in one go.
+- **Find yourself in a client gallery (FL-1058):** the server can now search one gallery with a guest's selfie. The selfie is used for that search only and is not kept.
+- **Frameleaf Assistant can look, not touch (FL-1511):** an assistant app you connect can be given read-only access to search photos and browse albums. You approve it in your Library and can take it away at once.
+- **Merging people no longer fails on a busy library (FL-1530):** merges that queued behind other people changes used to stop with an error.
+- **Imports accept the same photo in two folders (FL-1505):** importing from Nextcloud, Piwigo, PiGallery2, Photoview, Lychee and LibrePhotos merges the two instead of refusing the import.
+- **Security fixes (FL-1499 to FL-1504, FL-1506):** seven fixes from a review of recent work, including a connected app that could share an owner's photos through a new album.
+- **Manager on a computer without Docker (FL-1512):** it accepts a renewed certificate and changed ports, and tells a paired Frameleaf Desktop whether your photos are running.
+- **Desktop AI on the graphics card (FL-1509):** the desktop AI runtime checks the model files it loads and can qualify to run on Intel graphics.
+
+### 1.2.20 (2026-11-13)
+- **Changing the face model finds faces again, however it was changed (FL-1493):** faces found with one model cannot be compared with faces found with another. The server now remembers which face model your faces were found with and starts Finding faces on the whole library whenever the model changes: from Settings, through the API or a config file, after a restored backup, or during first-run setup. People you have already named and your manual corrections are kept.
+
+### 1.2.19 (2026-11-13)
+- **Save to Frameleaf works with a server at home without HTTPS (FL-1498):** the browser extension (1.1.1) can now connect to a Library on your home network over plain `http`, for example `http://192.168.1.10:2283` or `http://tower:2283`, once you turn on "Allow a local server without HTTPS". An address anywhere else still needs HTTPS.
+- **Frameleaf Assistant can act for you (FL-938):** it can make albums, tag, favourite and cull bursts once you confirm, and every change can be undone for 30 days.
+- **Account activity (FL-824):** you can see your own account activity, and administrators can see everyone's.
+- **Nothing goes missing unnoticed (FL-921, FL-954):** the server keeps a record of every original, checks the library after each upgrade and names anything that changed.
+- **Deleted stays deleted (FL-813):** you can stop phones uploading again what you deleted in Frameleaf.
+- **Studio and Intel GPUs (FL-1494):** the Studio worker starts again and Intel OpenVINO keeps the GPU.
+- **Background work (FL-1492, FL-1496):** its commands no longer say "Something went wrong" on a server opened over plain http, and an account's counts cover the whole queue.
+- **Smaller fixes (FL-1490, FL-1491, FL-1495):** connected apps can no longer turn on auto-add for a Locked album; recognising people skips a face that is not ready instead of failing; Add a folder explains that folders are connected in Manager when the list is empty.
+
+### 1.2.18 (2026-11-12)
+- **Background work shows what went wrong first (FL-1486):** Settings › Computers &amp; background work › Background work › Advanced now starts with what needs a look: failures grouped by what went wrong across every task, most photos first, each with one thing to do (Try again, Open Library care, Stop trying, or See the jobs). The server's own words are a click away.
+- **Every task says why it is not running (FL-1486):** each task shows whether you paused it and when, whether it is heavy work waiting for tonight, whether it waits for another task, or whether its feature is off, with one button to Pause, Resume or Start now. Tasks with nothing to do are folded away. Work waiting for the night is no longer listed as paused.
+- **New photos come first (FL-1478, FL-1479):** photos you upload or import are processed before the backlog of older work, and they keep their place at the front after a retry or while the server is busy.
+- **Overnight work finishes (FL-1480):** heavy tasks no longer close for the day because of one quiet moment, and a night's step no longer waits on work that is not the night's.
+- **Dismissing library setup stops it (FL-1481):** after Dismiss, setup starts no more library scans or file checks. Retry still brings it back.
+- **Failures say what happened (FL-1482):** a failed job now keeps the real reason, so the list of failed jobs tells you what went wrong.
+- **Google Photos from a folder works on every server (FL-1477):** every server now has a built-in Imports folder, so importing a Google Takeout from a folder on your server no longer needs any setup.
+- **Manager has a Containers screen (FL-1476):** change each container's settings, ports and folders in Manager, where your changes are kept through updates. Overview, Storage, Backups and Updates are clearer too.
+- **Large libraries stay fast (FL-1485):** finished jobs and their records no longer pile up in the database, which had slowed large servers down over a few days.
+- **Shared videos are converted once (FL-1487):** a video shared with a partner uses the original's converted copy instead of being converted again.
+- **The missing-file check reports every file (FL-1488):** the check no longer gives up on a group of files when two photos point at the same file.
+- **Videos with an odd frame length keep their details (FL-1489):** a video whose file carries a nonsense frame length now gets its date, size and other details like any other video.
+- **You choose where your photos are processed (FL-1484):** Your preferences › Where your photos are processed lets each person pick At home or on Frameleaf Cloud, or Only at home. The server keeps to that choice for every kind of work.
+- **A computer at home can help with everyone's photos (FL-1484):** an administrator can let a helping computer work on the whole household's photos, not only its owner's.
+- **Connected apps can't lock or see what they shouldn't (FL-1422, FL-1423):** an app you connected can no longer add photos to a Locked album, and it can't read photos you have hidden.
+- **Each connected app has its own request limit (FL-1421):** a busy or faulty app can no longer keep your server occupied. Your own sessions are not counted.
+
+### 1.2.17 (2026-11-12)
+- **Damaged photos come back from an upload (FL-1472):** uploading or importing a good copy of a damaged photo now puts it in the damaged file's place, from the web, the desktop app, your phones, Google Takeout or Eagle, instead of being turned away as a duplicate. The damaged file is kept beside it, and Undo puts it back.
+- **The true original replaces a repair (FL-1472):** when Library care repaired a damaged photo and its original turns up later, the original takes the repair's place instead of arriving as a second photo.
+- **Every importer puts photos back (FL-1472):** web downloads, browser captures and Preservation restores now bring back a missing or damaged photo they find again, and Takeout and Eagle no longer count it as a new photo or overwrite its details.
+- **iCloud Photos helps fix problem files (FL-1472):** when a missing or damaged photo came from iCloud Photos, Library care asks iCloud for it and gets it first. A connection that checks by itself syncs right away, unless Apple asked Frameleaf to wait; one set to "Only when I ask" gets it at your next sync. iCloud items that failed or were waiting for review are tried again while their photo needs it, and the file's history says when iCloud had the original.
+- **Fixed files stay fixed in the list (FL-1472):** a fixed file keeps how and when it was fixed, so Fixed for you stays accurate and clears after 30 days.
+- **The last good copy is never emptied (FL-1473):** Unused files keeps a copy while a photo with the same file is missing or damaged, so emptying it can't delete the only good copy.
+- **Tidy up suggests clutter for the Archive (FL-1469, FL-1470):** a new Tidy up page in Library care suggests memes, receipts, screenshots, shop photos, forwarded chat images, whiteboards, notes to self and accidental shots for the Archive. Review them full size, keep what you want, and put any back from Tidied away. Nothing is deleted, and nothing moves unless you choose it.
+- **Google Photos from a folder on your server (FL-1475):** import a Google Takeout straight from its .zip or .tgz archives in a folder on your server, chosen with a folder picker, without unpacking it first. A damaged archive is skipped instead of stopping the import.
+
+### 1.2.16 (2026-11-12)
+- **Date &amp; Time Doctor finds wrong dates (FL-912):** once a week, and whenever you ask, Frameleaf looks for photos whose date or time zone is probably wrong: dates in the future or on a camera's reset day, a date in the file name that doesn't match, a time zone that doesn't match where the photo was taken, a camera with no time zone, and a camera clock that was fast or slow next to your phone. It suggests a fix wherever the photo gives it something to go on.
+- **Fix dates in Library care (FL-943, FL-930):** the Date &amp; Time Doctor page shows each suggested fix with the time before and after, applies the ones you pick (or a time zone and shift of your own), writes them to the photo's sidecar file, and can undo a whole batch in one step for 30 days.
+- **Dates from file names (FL-912):** a photo or screenshot with no date of its own now takes the date in its name, such as IMG_20230512_134501 or a WhatsApp file's day, instead of the day the file was copied.
+- **Dates that can't be right stay out of the way (FL-1410, FL-1452, FL-1456):** photos dated in the future or on a camera's reset day no longer lead the Library, stretch an album's dates or decide what a trip or memory is. They wait in Dates to check, which pages through large groups and is linked from albums, tags and folders.
+- **When and where instead of file names (FL-1392):** photos show when and where they were taken, with File details one click away.
+- **Albums with real names (FL-1411):** album titles can run to two lines, trips are named by the place, and phone albums keep their names.
+- **One kind of empty page (FL-1412):** every page that has nothing to show yet looks the same and says what to do.
+- **Smaller fixes across the web (FL-1457):** the viewer's photo strip, Full screen on phones, search tabs, memory titles on Explore, album headers, empty pages, a stopped scan and stuck work on Activity, and the time left on the import bar.
+- **Desktop controls are easier to hit (FL-1390):** buttons and menus on a computer keep a larger click area.
+- **Library analytics in real colours (FL-1454):** the colours chart shows each month's real colours, and imported libraries have their history.
+- **Every screen in ten languages (FL-1437):** screens, emails and notifications are complete in all ten offered languages.
+- **Boards collect media (FL-1427):** Boards can download media from YouTube, X, Facebook and Pinterest, connect your accounts on those sites and follow creators.
+- **Save to Frameleaf 1.1.0 (FL-1462):** the browser extension is updated.
+- **Sign-in in steps (FL-1450):** every sign-in is recorded with how it was made, one rule decides when you're asked to confirm it's you, and the owner chooses how strict that is.
+- **Try again runs again (FL-1460):** Try again processes a set-aside photo again, whatever set it aside.
+- **Faces and visual search skip what can't be read (FL-1461):** photos still waiting for a preview are skipped instead of failing, and results are shared with partner copies.
+- **Search keeps its best matches together (FL-1456):** search no longer splits off best matches when the first page is close all through.
+- **Steadier releases and checks (FL-1445, FL-1451, FL-1453):** Manager's publish step re-reads what it wrote before giving up, every language file is tested, and builds fetch Ubuntu packages from mirrors.
+- **Moment search finds each video once (FL-1439):** results list each matching video with how many moments match, and words no video shows find nothing.
+- **Activity shows what came in (FL-1459):** uploads join their device's run, each run records where it came from, and a scan cut short by a crash picks up once on its own.
+- **Seek-bar previews use the graphics card (FL-1465):** with the graphics card on for video, seek-bar previews read the video with it, and fall back to the processor if it can't.
+- **Missing and damaged files list names each photo (FL-1464):** the downloaded list gives each photo's original file name next to where it's stored.
+
+### 1.2.15 (2026-11-11)
+- **Sign in with a passkey (FL-836, FL-859):** local accounts can sign in with a passkey instead of a password. Add or remove passkeys in Settings › Privacy › Passkeys.
+- **Connected apps (FL-803, FL-860):** other apps can ask to connect to your Frameleaf account. You see what an app is asking for before you allow it, and Connected apps in Settings lists every app you allowed and lets you remove one.
+- **Home Assistant (FL-866):** a custom integration brings Frameleaf into Home Assistant.
+- **Frameleaf Assistant search (FL-885, FL-847):** assistants can search your library through Frameleaf and are told why each photo matched.
+- **Automations can call a webhook on Frameleaf events (FL-819):** the webhook action can now start from things that happen in Frameleaf, and each call is signed.
+- **Restore drill (FL-879, FL-900):** Frameleaf can practise a restore from your backup and give you a signed report. A drill card and a report page show the result, and a monthly email sends it to you.
+- **Phones page shows each phone's backup (FL-792):** the Phones page shows what each phone has backed up and why anything is still waiting.
+- **Phones can send back more lost photos (FL-1347):** when an original is lost, Frameleaf now asks your phones for photos uploaded by the current apps too, not only older ones, and tells them each photo's size so they can find it even when its name or date has changed.
+- **RAW files always import (FL-1355):** RAW files have no size limit. When a RAW file is hard to read, Frameleaf tries several ways to open it and falls back to the camera's own preview.
+- **27 more kinds of still image open (FL-1356):** more image file types open and get previews.
+- **Design files in Boards (FL-1358):** PSD, PSB, PDF, Illustrator and other design files open in Boards or show their own preview.
+- **More videos import and play (FL-1357):** more video containers import, cinema RAW video is kept safe, and Dolby Vision profile 7 plays.
+- **Zoom and pan inside videos (FL-801):** you can zoom into a video in the viewer and move around it.
+- **People in this album (FL-809):** an album shows the people in it as face chips. Choose one to see only their photos in that album.
+- **Archived photos in People, your choice (FL-795):** choose whether archived photos appear in People.
+- **People and faces saved in sidecars (FL-927):** Frameleaf can save people and face regions in XMP sidecar files.
+- **Copy a direct image link (FL-788):** a share of a single photo can give you a link straight to the image.
+- **Recent work is easier to read (FL-1349):** in Settings › Background work › Advanced, each piece of work shows one state and the reason for it, and nightly work is one card. Photos that couldn't be finished are grouped by plain cause, such as a drive that can't be reached or a damaged file, each with one thing to do.
+- **Couldn't process, in Things to fix (FL-862):** Library care lists photos and videos Frameleaf couldn't process, in one place.
+- **Large videos and old JPEGs are no longer called damaged (FL-1353):** Library care no longer flags some large videos and older JPEG files that are in fact fine.
+- **Keep as it is and Try again are respected (FL-1337, FL-1372):** a photo you chose to keep as it is stays that way when a delayed fix runs, Try again runs for delayed fixes, and proven damage keeps being counted while it waits to go to the Trash.
+- **Kept photos leave the counts (FL-1347):** a photo you chose to keep as it is no longer counts as missing or damaged, and File checks won't move it to the Trash.
+- **Share says when only a preview is left (FL-1347):** in the viewer, Download and Send a copy explain it when a photo's original is missing.
+- **Locked protects the files Library care keeps (FL-1364):** when a photo is in Locked with Locked encryption on, the files Library care kept for it are encrypted with it, and opened again when it leaves Locked.
+- **Cloud Backup restore on more drives (FL-1347):** an administrator's restore now works on drives that can't make hard links.
+- **Cloud Backup shows which accounts are covered (FL-542):** Cloud Backup shows the account coverage the backup service itself reports.
+- **Server logs in Command Center (FL-893):** administrators can read the server's logs in Command Center, filter them, follow them live and download them.
+- **Settings Overview opens sooner (FL-1376):** the Overview no longer waits for the library report before it opens.
+- **Folder layout accepts every Immich pattern tag (FL-1363):** a custom folder pattern brought over from Immich is accepted as it is.
+- **A warning before a first password over HTTP (FL-713):** Frameleaf warns you before you set your first local password on an address that isn't secure.
+- **Sign-in fixes (FL-850, FL-771, FL-870):** the wait after wrong passwords works correctly behind a proxy, backup receipt counts cover the right photos, and share keys are kept out of the server's logs.
+- **Manager opens on Overview (FL-1350):** signing in to Manager opens the Overview, not a half-finished setup screen.
+- **Unraid templates for Server and ML (FL-1351):** the Unraid catalog offers manual Server and ML templates.
+- **Memory and processor limits are reported (FL-428):** the ML service reports the memory and processor limits of its container.
+- **Two-step sign-in (FL-831):** turn on two-step sign-in for your server password and enter the code on the web. Signing in through Frameleaf Cloud already sends an emailed code, so it doesn't ask for another.
+- **Date and time format of your own (FL-783):** choose how dates and times look separately from the language.
+- **Frameleaf Assistant (FL-763, FL-785, FL-1369):** search and Settings now call it Frameleaf Assistant, and it checks its saved planning data before using it.
+- **Search falls back to text (FL-1403, FL-1402):** when search by meaning is off or can't run, Frameleaf searches by text instead of failing, and the search mode switch stays put when a link can't be opened.
+- **Search results are easier to scan (FL-1393):** results have a title, one tile per video, and the best matches first.
+- **Frameleaf Connect (FL-844):** assistants and other apps can reach Frameleaf through Frameleaf Connect, and webhook calls are signed correctly.
+- **Export an album with everything in it (FL-1416):** an album export holds the verified originals, their details and their sidecar files.
+- **Keep an album offline from Photos (FL-1417, FL-1413, FL-1432):** on Desktop you can choose an album to keep offline and authorize one local copy from Apple Photos.
+- **Review suggestions before they're applied (FL-1415, FL-1418):** on-device captions and photo description drafts wait for you to review them.
+- **Smooth Motion and Studio Cloud jobs (FL-1426, FL-1428):** Smooth Motion shows where it will run before you pick a model, signed local models are accepted, and each Studio project shows its own Cloud job receipts.
+- **Boards preview more files (FL-1431, FL-1359):** Office documents preview and audio plays in Boards, and fonts in Boards got review fixes.
+- **Eagle imports more (FL-1425):** more Eagle libraries import, along with what you saved from the browser.
+- **Importing looks calm (FL-1409):** the import screen is quieter, and a scan that was interrupted can be started again.
+- **Windows library move recovers (FL-1434):** if moving a Windows library's media is interrupted, Manager finishes or undoes it.
+- **People (FL-1383, FL-1384, FL-1385, FL-1419):** better main photos, upright thumbnails, merge suggestions, "Is this all one person?" finds two people held as one, and People refreshes itself while photos still wait for faces.
+- **Memories (FL-1394, FL-1408):** a quiet empty day, titles that say how long ago and where, memories after a first import, and a shared on-this-day card.
+- **Tidy your albums looks again (FL-1404):** it checks again when albums change, overnight and when you open it.
+- **Library toolbar and View menu (FL-1391, FL-1398, FL-1389):** tabs and grouping sit in the toolbar, the selection bar is in a clearer order, the View menu is fuller and remembered for your account, and album headers and the Albums toolbar match the design.
+- **Hide Pets (FL-1406):** an account can hide Pets from the sidebar.
+- **Activity and Recent work (FL-1388, FL-1430):** the Activity page has a summary, work by feature and one line per finished job, and Recent work shows one card per night with no empty cards.
+- **External folders on older Unraid installs (FL-1407):** Manager sets up External folders for Unraid servers installed before 1.2.14.
+- **Safer plugin requests (FL-1420):** by default, every step of a plugin's web request is kept away from private network addresses. An administrator can allow home-network addresses.
+- **Steadier maintenance (FL-1443, FL-1424, FL-1438):** a stopped rollback is retried, and Desktop and on-device results are matched to the right photos.
+
+### 1.2.14 (2026-11-10)
+- **Choose your folders in Manager on TrueNAS and Docker (FL-1311):** a new TrueNAS install now needs one edit, the name of your pool, and a new Docker install needs none. You pick where photos, the database and backups go during setup, and Manager creates the folders for you. Installs you already have keep their folders.
+- **Choose your folders in Manager on Unraid (FL-1308):** new Unraid installs pick their folders in Manager instead of in the template. External folders adds an existing photo folder to Frameleaf without editing the template.
+- **Clearer Add a folder messages (FL-1308):** Add a folder now tells you whether Frameleaf can't see a folder or isn't allowed to open it.
+- **Progress while scanning folders (FL-1309):** Frameleaf shows progress while it walks through a large library folder.
+- **Back to where you were on Explore (FL-1312):** going back to Explore from a search now returns you to the same place on the page, even when the page takes a moment to fill in.
+- **Manager says what's wrong, all at once (FL-1316, FL-1317, FL-1318):** Check this server now lists every problem in one go, including room for Frameleaf, downloads, a port another app is using and memory. When Docker fails, Manager says what happened and what to do in plain words.
+- **Fast drives for the database and thumbnails (FL-1319, FL-1320, FL-1321, FL-1322, FL-1323, FL-1325):** Manager shows which drive each folder is on and how much room it has, and suggests a fast drive for the database and for thumbnails. The Storage page moves the database or thumbnails to another drive after install and helps when the thumbnails drive goes missing. The plain Docker launcher can add more drives.
+- **Low-space warnings for every drive (FL-1324):** Frameleaf now warns you when the drive with your thumbnails or database runs low on room, not only the photos drive.
+- **Faster on large libraries (FL-1331, FL-1335, FL-1336):** the library, Explore and Library analytics open much sooner on libraries with many thousands of photos.
+- **Move to… and several albums at once (FL-1332):** Move to… opens straight away even with thousands of albums. On the Albums page, Select lets you move, merge, lock or delete several albums together, and one Undo brings back a merge.
+- **Keep best copy finishes on big duplicate sets (FL-1330):** Keep best copy in all no longer stops after a few hundred photos.
+- **A move never overwrites a file (FL-1333):** when Frameleaf moves or sorts a file, it never replaces a file already in its place, and an original is removed only once its copy is proven identical.
+- **Import notifications can be cleared (FL-1313, FL-1314):** notifications from an import can now be marked as read and dismissed, and the notification list opens faster.
+- **Tidier dropdowns (FL-1328):** every dropdown shows one arrow with room beside it, with spacing fixes across many screens.
+- **Frameleaf Desktop runs more models (FL-1329):** a computer with Frameleaf Desktop can now help with more of the Visual search, People and text models you can choose, including Best for Visual search.
+- **A password for your own server (FL-713):** when the owner of a library linked to a Frameleaf account signs in with Frameleaf and has no password on this server yet, Frameleaf asks them to set one.
+- **Safer sign-in (FL-850):** after several wrong passwords in a row, Frameleaf makes the next try wait a little longer each time. You get an email when your account signs in from a new device, and you can turn these emails off in Notifications.
+- **Locked stays private in preservation exports (FL-1344):** preservation exports and restores follow your current Locked choices for tags, people and pets, and their summaries and Activity never give away hidden items.
+- **Your own monitoring, if you want it (FL-822):** Frameleaf can share how it's running with Prometheus and Grafana on your own network, with a ready-made dashboard. It stays off unless you turn it on.
+- **Damaged photos repair themselves (FL-1337, FL-1338):** when a photo won't open, Frameleaf repairs it by itself where it can. The damaged file is kept beside the repaired one, and Undo puts it back. You can turn this off and choose each repair yourself.
+- **Missing photos come back (FL-1337, FL-1338):** Frameleaf looks for a missing original by its contents, not its name, on this server's drives and in Cloud Backup.
+- **What happened to each file (FL-1337, FL-1338):** Library care › Damaged and missing files lists every problem file with a What happened history of everything Frameleaf tried, sorted into Needs you, Fixed for you and Left as they are.
+- **The Overview says what was fixed (FL-1338):** the Overview tells you how many photos Frameleaf fixed last night or this week, and which ones still need you.
+- **The viewer flags a missing or damaged original (FL-1338):** a photo whose original is missing or damaged is marked in the viewer, with See what happened.
+- **Unfinished work is finished overnight (FL-811):** during the Overnight schedule, Frameleaf looks for photos and videos still missing their details, previews, playback copies, Visual search, faces or text, and finishes them. You can turn it off in Overnight settings.
+- **Recent server logs kept for support (FL-870):** Frameleaf keeps a short, rotated record of its recent logs on your server, with passwords and email addresses removed, so an administrator can look at or download them when something goes wrong.
+- **A photo that keeps failing is set aside (FL-845):** when Frameleaf can't finish a photo or video after three tries, it stops trying again and again, so the rest of your library keeps moving. The original stays where it is, and a photo Library care fixes is finished again from its new file.
+
+### 1.2.12 (2026-11-09)
+- **Magic Albums sees your whole library (FL-1306):** the review now lists the albums on your Albums page, including ones inside collections, albums you also use in Boards, partner albums and albums shared with you. Smart albums, albums filled automatically by a rule and albums that are only in Boards are left out.
+- **Your collections stay as you arranged them (FL-1306):** albums already in a collection can have duplicates beside them merged and lost dates fixed, and they stay where they are. Partner albums, albums shared with you and collections are listed but never changed.
+- **Clearer container names (FL-1307):** Manager now gives your containers friendly names, like Frameleaf-Server-843.
+
+### 1.2.11 (2026-11-09)
+- **Choose AI models where you use them (FL-1305):** Visual search, People, Descriptions, AI restoration and Studio each have their own slider, marked Good, Better and Best. The list comes from Frameleaf Cloud, so new models appear by themselves, and each stop shows whether your graphics card, your processor or Frameleaf Cloud will run it.
+- **Set up Frameleaf Cloud from the job (FL-1305):** press Run on a Frameleaf Cloud model and one short sheet lists only what's still needed, then takes you back to the job with its price. Each job now asks you to confirm once.
+- **Frameleaf Cloud means Cloud only (FL-1305):** choosing Frameleaf Cloud in Where work runs now keeps that work on Frameleaf Cloud, even when one of your own computers could do it.
+- **Use your own search model (FL-1305):** administrators can enter a public Hugging Face model for Visual search under Advanced. Frameleaf checks its files and settings before saving, and search says so if the model can't run.
+- **Clearer waiting and warnings (FL-1305):** Cloud processing says what's waiting and why, and changing the Visual search or People model warns you first that your library will be read again.
+- **Studio captions on Frameleaf Cloud (FL-1304):** price and add captions to a clip from Studio using Frameleaf Cloud.
+- **Manager (FL-1303):** accepts any folder mapped into the container.
+
+### 1.2.10 (2026-11-08)
+- **Albums opens fast, however many you have (FL-1297):** the Albums page no longer counts every photo in every album each time it opens, and it draws only the albums near the screen. A library of thousands of albums and hundreds of thousands of photos shows its full structure straight away and stays smooth while you scroll.
+- **Lock and Unlock in the album menus (FL-1296):** right-click an album or open its menu to lock or unlock it, on the Albums page and in the sidebar, without going through album options. Locking an album works as it always has: your photos in it move to Locked, and anything you add later is locked too.
+- **Merge one album into another (FL-1298):** choose Merge with… on any album you own. The album with the most photos keeps its name and icon, every photo and link from both ends up in it, and photos in both are counted once. No photos leave your library, and you can undo a merge afterwards. If an album is shared, Frameleaf tells you who gains or loses access before you agree.
+- **Heal lost photo dates (FL-1299):** some photos lose their capture date and show the day they were imported instead. When the rest of an album says when they were taken, Magic Albums offers a date from around them. Nothing changes until you approve it, and healed dates are marked as estimated in the photo's details.
+- **Tidy your albums with Magic Albums (FL-1300):** Frameleaf reads your album names, dates and locations and suggests one tidy structure: names like “Trips - 2016 - Disney” become nested collections, exact duplicates merge, days in a row become one album, and days away from home become one trip under Trips. A banner on Albums opens a review where you can adjust everything before you apply it, and nothing changes until you do. Albums you leave out stay exactly as they are, no photos leave your library, and you can undo the whole cleanup for 30 days. If an iCloud sync runs between removing an iCloud album and undoing it, the album comes back but stays unlinked from iCloud. The banner only appears when there is plenty to tidy, and once you are done it lives in Library Care.
+- **Manager:** no changes in this release; its version moves with the server.
+
+### 1.2.9 (2026-11-08)
+- **iCloud Photos sign-in works again:** signing in to iCloud Photos sync stopped before the verification code with "Invalid client". It now gets through to two-step verification as it should.
+- **Slo-mo, panoramas, bursts, portraits and more:** Frameleaf now knows which photos and videos are slo-mo, time-lapse, panoramas, 360° photos, bursts, portraits, selfies, screenshots and screen recordings. Explore has a new Media types section, search has a Shot type filter (or type is:slomo, is:panorama, is:burst …), and the viewer shows the type. Slo-mo plays slowed in the middle as on your phone, panoramas open filling the screen so you can drag across them, and new burst photos stack as one. iCloud Photos sync also picks up time-lapse, long exposure and portrait from iCloud.
+- **Log video in normal colour:** video shot in a flat Log profile now plays and previews in normal colour, for Apple Log, Sony S-Log3, Panasonic V-Log, Fujifilm F-Log, Canon Log, Nikon N-Log and DJI D-Log and D-Log M. DJI cameras record the colour mode only in the .SRT file they save beside each video, so DJI clips convert when that file, with the same name as the video (DJI_0001.MP4 and DJI_0001.SRT), sits next to it in your library folder (a phone or web upload of the video alone stays as recorded). Your original files are never changed.
+- **360° video from DJI, Insta360 and GoPro:** videos from the DJI Osmo 360, Insta360 and GoPro MAX cameras play as 360° video you can look around in. DJI drone videos without a location take it from the flight log saved next to them.
+- **More photo and video formats:** JFIF, Netpbm and Radiance HDR images, animated PNG and AVIF sequences, Mamiya and Leaf RAW, and camcorder and older video formats such as MOD, TOD, OGV, ASF and DV now import and play.
+- **Partner sharing:** a photo shared by a partner is counted once in the server's totals, and partner copies use the original's thumbnails instead of making their own.
+- **Safer file serving:** images and documents that could contain scripts are now served in a sandbox.
+- **Manager:** no changes in this release; its version moves with the server.
+
+### 1.2.8 (2026-11-08)
+- **Hide partner photos when you want:** the Timeline's View menu has a new Partner photos switch. Turn it off to see only your own photos; photos in albums your partner made still show. Settings › Sharing › Show partner albums lets you leave partner albums out of your album list too. Nothing is deleted, and turning either back on shows everything again.
+- **Big libraries open faster:** Albums and Explore no longer stall on very large libraries. Explore opens straight away and fills in landmarks when they're ready.
+- **Favorites shows Locked items after you unlock:** unlocking now reveals your Locked favorites, as Timeline and Archive already did.
+- **Groundwork for two-step sign-in:** the server can now ask for a code from an authenticator app after your password, with recovery codes for a lost phone. The screens to turn it on arrive in a later update.
+- **Cloud quality choices always show:** Frameleaf Cloud › Cloud processing › Quality now lists every kind of work, including work set to run on this server, which shows why its Cloud options are unavailable.
+- **Manager:** buttons show a spinner while their action runs, and a release that fails verification now records why in the Manager log.
+
+### 1.2.7 (2026-11-07)
+- **Repair damaged photos:** older JPEGs that won't open can now be repaired. In the photo viewer, choose More › Jobs › Repair photo…, or use Library Care › Damaged media. You see the damaged photo beside the repaired one, and nothing changes until you choose Replace with repaired photo. The damaged original is kept.
+- **Steadier background work:** busy servers no longer drop job updates, so finished work doesn't run again. Long videos no longer fail while their details are read.
+- **Clearer waiting counts:** on the Jobs page, Reading photo details shows the photos still to read, with the photos finishing up counted separately beneath it, so the count no longer looks stuck.
+- **More jobs at once:** each task can now run up to 32 jobs at once. If a task is set higher than Jobs at once allows, Frameleaf says so and offers to raise it.
+- **More reliable phone backup:** a backup that switches between fast multi-part uploads and one-piece uploads mid-file now finishes instead of failing.
+
+### 1.2.6 (2026-11-07)
+- **Background work, rebuilt:** Resume really resumes, imports no longer stall after a failed or cancelled file check, more jobs run at once (see the new Jobs running at once setting), and Recent work shows plain progress for each run. The update clears out old job history and can take a few minutes on large libraries, so back up first.
+- **Lock an album:** in an album's Options, the owner can turn on Lock album. Your items in it go into Locked, with the rest of their stacks and Live Photo videos, and so does anything of yours you add later. Items that arrive on their own (smart albums, iCloud sync, capture) are locked within about an hour. Other members' items and links stay as they are. Turning it off stops new items locking and leaves locked items locked. To show one item again, take it and the rest of its stack out of every locked album of yours first, then unlock it.
+- **Faster uploads:** large files upload in several parts at once, with no per-file size limit, and use bigger parts on Wi-Fi.
+- **Database update:** Frameleaf moves to PostgreSQL 19 RC 1. Update Frameleaf Manager to 1.2.6 first; it copies your database to PostgreSQL 19 RC 1 during the Frameleaf update and keeps the old copy until it succeeds. Plain Docker Compose installs: follow "Moving to a new PostgreSQL build" in the Postgres administration docs before starting the new release.
+- **Troubleshooting in Manager:** the Services page has a new Troubleshooting card. Check connections tests Docker, the database, machine learning, network discovery, the internet, your server's clock and free space, and says plainly what's wrong. Download report saves one file with the problems Manager spotted and recent logs from every part of Frameleaf (up to 1,000 lines each from the last 24 hours). Manager takes out passwords, folder paths, file names and e-mail addresses as best it can: read the report and remove anything private before you attach it to a post in Community › Bug reports.
+- **Complete logs:** the service logs in Manager now include the error output Frameleaf's services print, so database messages no longer go missing.
+- **Your computers in one place:** the Computers page now shows the Frameleaf Desktop helpers on your other computers.
+- **Smoother imports:** resuming an import after Frameleaf has started no longer checks your original app again.
+- **Security updates:** updated components with known security fixes.
+
+### 1.2.5 (2026-11-06)
+- **Bring your photos over from other apps (Beta):** Frameleaf Manager can now import from PhotoPrism, Photoview, PiGallery2, Lychee, Nextcloud, Piwigo and LibrePhotos running on the same server, and from an Ente Photos export folder. It shows who owns what and anything that can't come over before you start.
+- **Pausing really pauses:** pausing a job in the Jobs page now also holds library scans, Library Care, descriptions and tags, and cloud smart search and face work, and they pick up where they left off when you resume.
+- **Gentler on big libraries:** working out each photo's colours no longer reads every original off your drive, and the Activity page no longer keeps the database busy while it's open.
+- **Database sized for your server:** Frameleaf Manager now gives the library database memory to match how much your server has, so large libraries stay quick.
+- **Clearer logs:** the server and Manager logs now say what they're using at startup and show one tidy line per request, for when you need to troubleshoot.
+- **Fixes:** a round of smaller fixes from our latest review.
+
+### 1.2.4 (2026-11-05)
+- **Upgrading from 1.2.2:** libraries created by 1.2.2 now start on 1.2.4 without a fresh install.
+- **A fresh look:** Settings and Jobs are easier to find your way around, with one consistent style across the app.
+- **Big libraries feel faster:** Explore, Places, Memories and Activity open quickly on libraries with a million items, and the map groups photos on the server so it stays smooth as you zoom and pan. The map's viewer keeps going past the photos already shown.
+- **Automatic updates:** Frameleaf Manager now keeps Frameleaf up to date on its own (you can turn this off), and if an update fails to start it rolls back to the version that worked.
+- **Bringing your library over:** imports keep faces, put private items in Locked, finish without machine learning, and setup finishes in more cases. If a file check stops, Retry carries on where it left off, and you can stop setup to let the server run.
+- **Setup bar:** says when quiet hours start and counts videos and metadata too.
+- **Housekeeping:** the database is tidied up after the nightly cleanup so it stays quick.
+- **Windows:** Frameleaf Manager on Windows is more reliable at first run and when backing up Frameleaf Desktop.
+
+### 1.2.3 (2026-11-04)
+- **Fresh installation.** Start Frameleaf Library 1.2.3 with a new database. This version establishes the baseline for future upgrades. Databases created by 1.2.2 or earlier cannot be upgraded to 1.2.3.
+- **Library imports.** More photo-library imports preserve ownership, ratings, albums and metadata. Unrated photos stay unrated.
+- **Desktop wallet.** Frameleaf Desktop can read whether automatic AI credit top-up is enabled when it connects to a linked Library.
+
+### 1.2.2 (2026-11-03)
+- **Faster moves to Frameleaf:** an imported library opens as soon as its photos and albums are in, instead of after every file has been read. Files are checked in the background, and a bar at the top of the screen shows what is still running, with Pause and Details. Thumbnails are made while the check runs; smart search and faces start when it finishes. Anything that doesn't match is kept and listed in Library care.
+- **A finishing touch:** when everything has been set up, Frameleaf tells you your library is ready, with a small celebration.
+- **Bringing your library over:** imports from LibrePhotos and PhotoPrism keep stacks, Live Photos, protected details and shared originals, and large LibrePhotos libraries import completely.
+- **Downloads:** archives keep every original, including both halves of a Live Photo.
+- **Albums:** a new album made from an album inside a collection now goes in the same collection.
+- **Library:** the library updates straight away after you stack or unstack photos.
+- **Frameleaf Manager:** can be managed over plain HTTP on your home network when you choose to, recovers from an update whose release was withdrawn, and sets up Unraid autostart on its own.
+- **NAS packages:** TrueNAS packaging and the NAS catalogue listings are complete.
+- **Studio and Cloud:** Studio tools start on desktop platforms, and Frameleaf Cloud work can ask for a bigger GPU when it needs one.
+
+### 1.2.1 (2026-11-02)
+- **Locked encryption:** you can now encrypt your Locked folder with a PIN or a passphrase, with a recovery key in case you forget it. Backups and restores keep encrypted items intact.
+- **A cleaner look:** Library, Settings, Studio, Activity, Tags and Clients websites have more breathing room, clearer wording and tidier dialogs. Clicking a photo in Work shows it in the info panel; a second click opens it.
+- **Magic albums:** albums can suggest more photos from the same trip, and Frameleaf can date undated photos by matching nearby shots, including by the outfits people are wearing.
+- **Landmarks:** places are recognised from nearby photos as well as GPS, so more photos get a landmark.
+- **Studio:** editing, export, progress and audio improvements.
+- **Photo times:** capture and upload times show in the right time zone, and times you set by hand are kept when photo details are refreshed.
+- **Big libraries:** the timeline stays fast and selection stays reliable in libraries with a million photos or more.
+- **Moving to Frameleaf:** groundwork for bringing your library over from PhotoPrism, LibrePhotos, Photoview, Piwigo, Lychee, PiGallery2, Nextcloud Photos and Ente, keeping albums, favourites, edited details and sign-ins where possible, with every original checked byte for byte.
+- **Library care:** File checks buttons take you straight to the problem and show original file names.
+- **Frameleaf Manager:** now installs on HexOS, and Live Photos' hidden video halves are verified when copied to a desktop.
+- **Tools:** Android direct updates were removed; install and update the Android app from its store.
+
+### 1.1.19 (2026-11-01)
+- **Photo locations:** run an optional Cloud AI job from Library care to identify businesses and venues near your photos. Review an estimate, choose a photo or spending limit, and pay $5 per 1,000 checked photos from AI credit. Unused reserved credit is released when the job settles.
+- **Photo info:** suggested locations include Google attribution and a Maps link. Only GPS coordinates and available accuracy are uploaded; photo files stay on your server. Owners can dismiss suggestions without changing recorded GPS data.
+
+### 1.1.18 (2026-10-31)
+- **Upgrades:** servers that stopped starting after updating to 1.1.17 now start again and finish the upgrade. Your photos and library weren't affected.
+- **Studio websites:** build a photography website from six templates, edit it live, and receive client inquiries.
+
+### 1.1.17 (2026-10-30)
+- **Studio:** add clips from your library inside Studio, stabilise shaky clips, clean up voice, and cut out the subject in a video; exports and Make a movie renders finish more reliably.
+- **Boards:** add notes and annotations, download a board with an optional library file, and import from an Eagle library.
+- **Videos:** seek-bar preview thumbnails with live scrubbing, and duplicate videos are compared across their whole timeline.
+- **Folder layout:** clearer settings and preview, and empty upload folders are tidied up after originals move.
+- **Search and tags:** AI descriptions no longer add filler tags, and the Tag dialog offers your existing tags.
+- **Imports and libraries:** Google Takeout progress counts unique photos, older nested albums carry over, and first library scans show the right counts and size.
+- **Save to Frameleaf extension:** signs in with your Frameleaf account and opens the saved link.
+- **Reliability:** interrupted background jobs retry, the server waits for upgrades to finish safely, and the backup page shows a failed snapshot.
+
+### 1.1.16 (2026-10-28)
+- **Buddy Backup:** blocked peers receive a clear refusal while retained encrypted backups stay intact.
+- **Workflow rules:** run rules on a schedule or on demand, with saved batch progress.
+- **External editors:** export selected photos together, match returned files, and import them as versions.
+- **Activity:** more accurate background-work progress, refreshed queues after resuming, and clearer failed-scan status.
+- **Computers and Studio:** clearer connection status, graphics-card checks, and speed-test feedback.
+
+### 1.1.15 (2026-10-27)
+- **Backup recovery:** offline database recovery prepares the replacement database and folders automatically.
+- **Backup downloads:** slow reads no longer crash the server.
+- **Quiet hours:** schedule heavy background work for the overnight window.
+- **Adding people:** clearer storage allowances, duplicate-email feedback and sign-in email offered only after email setup.
+- **AI pricing:** cost estimates account for advertised promotional rates.
+
+### 1.1.14 (2026-10-27)
+- **Studio:** make a movie from an album, a memory or a selection; trim a clip by editing its transcript; export vertical or square videos that reframe automatically; and generate music again.
+- **Duplicates:** review exact copies and look-alike photos in separate lanes.
+- **Undo for deletes:** uploading a photo you deleted in the last 24 hours brings the original back.
+- **Locked items:** "Mark sensitive" is now "Lock" and "Unlock".
+- **Albums:** clearer delete wording, icon search, Escape closes dialogs, and your selection stays after Add to album.
+- **Imports and restores:** lost originals are kept and repaired, restoring a backup onto a new server or a new owner works end to end, and Cloud restores keep going after an access key expires.
+- **Accounts:** deleting a user removes every file they owned.
+- **Manager:** run more than one Frameleaf on the same server.
+- **Docker:** Compose installs start once the database is healthy and keep their project name across upgrades.
+- Security fixes.
+
+### 1.1.12 (2026-10-26)
+- Release details: https://github.com/Frameleaf/frameleaf-app/releases/tag/frameleaf-v1.1.12</Changes>
 </Container>
