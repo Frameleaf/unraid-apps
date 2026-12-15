@@ -7,7 +7,7 @@
 const fs = require('node:fs');
 
 const DAYS = 60; // ponytail: rolling window keeps the listing readable; full history is on GitHub Releases
-const TEMPLATES = { 'frameleaf-server': 'frameleaf-v', 'frameleaf-ml': 'frameleaf-v', 'frameleaf-manager': 'manager-v' };
+const TEMPLATES = { 'frameleaf-server': 'frameleaf-v', 'frameleaf-ml': 'frameleaf-v', 'frameleaf-postgres': 'frameleaf-v', 'frameleaf-manager': 'manager-v' };
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const version = (tag) => tag.replace(/^[a-z]+-v/, '');
@@ -56,6 +56,7 @@ if (require.main === module) {
   const releases = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')).flat();
   for (const [name, prefix] of Object.entries(TEMPLATES)) {
     const file = `templates/${name}.xml`;
+    if (!fs.existsSync(file)) continue;
     fs.writeFileSync(file, apply(fs.readFileSync(file, 'utf8'), changes(releases, prefix)));
   }
 }
