@@ -61,7 +61,14 @@ This is the official way to install Frameleaf on Unraid. Frameleaf Manager sets 
   <Config Name="Unraid Docker configuration" Target="/run/frameleaf-host/docker.cfg" Default="/boot/config/docker.cfg" Mode="ro" Description="Read-only Unraid appdata and Docker storage configuration." Type="Path" Display="advanced" Required="true" Mask="false">/boot/config/docker.cfg</Config>
   <Config Name="Unraid autostart file" Target="/run/frameleaf-host/unraid-autostart" Default="" Mode="rw" Description="Optional override. Leave blank: Manager automatically discovers and accesses Docker's existing Unraid autostart list for imports and recovery." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Autostart controller path" Target="MANAGER_UNRAID_AUTOSTART" Default="" Description="Optional override for an existing manual autostart mapping. Leave blank for automatic configuration." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
-  <Changes>### 1.3.16 (2026-12-17)
+  <Changes>### 1.3.17 (2026-12-17)
+- **Desktop GPU expansion:** Frameleaf Desktop GPUs can now run captions, OCR, face &amp; pet recognition, visual search, restoration, video transcoding, and speech transcription with higher-accuracy models when a paired desktop computer is available, while preserving automatic NAS and Frameleaf Cloud options.
+- **Linked computers:** remove a linked computer directly from **Settings &gt; Computers**.
+- **Content credentials:** read and display C2PA content credentials in the library.
+- **Lightroom &amp; Connect:** publish into albums named after folders and nested collection sets (folder, parent-and-folder, or nested hierarchy naming), pipelined uploads, album reparenting, rename and sort-order sync, stack-on-republish, opt-in in-place replace, exact tag replacement, GPS metadata, metadata-only updates without re-rendering, two-way comments and ratings, video/PNG/Display P3 export, custom metadata, diagnostics, Import from Frameleaf, client sync, relink, update checks, and fixes for Person keyword republish loops and plugin reliability.
+- **Reliability &amp; fixes:** improved iCloud import progress and high-concurrency throughput, fixed duplicate review 500 errors, hardened universal storage safety checks, and closed Cloud API audit findings.
+
+### 1.3.16 (2026-12-17)
 - Release details: https://github.com/Frameleaf/frameleaf-app/releases/tag/manager-v1.3.16
 
 ### 1.3.15 (2026-12-15)
