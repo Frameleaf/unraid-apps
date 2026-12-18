@@ -36,7 +36,11 @@ Model downloads need internet access. Machine learning runs on the CPU by defaul
   <Config Name="Graphics device" Target="/dev/dri" Default="" Description="Optional. For latest-openvino (Intel) or latest-rocm (AMD), enter /dev/dri. Leave blank for the CPU or NVIDIA" Type="Device" Display="always" Required="false" Mask="false"></Config>
   <Config Name="AMD compute device" Target="/dev/kfd" Default="" Description="Optional. For latest-rocm (AMD), enter /dev/kfd as well as the graphics device. Leave blank otherwise" Type="Device" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="NVIDIA GPU" Target="NVIDIA_VISIBLE_DEVICES" Default="" Description="Optional. For latest-cuda, enter all or the GPU UUID shown by the Nvidia Driver plugin, and add --runtime=nvidia to Extra Parameters. Leave blank otherwise" Type="Variable" Display="always" Required="false" Mask="false"></Config>
-  <Changes>### 1.3.18 (2026-12-18)
+  <Changes>### 1.3.19 (2026-12-18)
+- **Desktop AI routing &amp; hardware memory qualification:** filter desktop worker model inventories by server workload routing so desktop apps only load models explicitly routed to computers, enforce static hardware memory limits on the server and in Settings → Computers / Where Work Runs so incompatible models cannot be assigned exclusively to under-spec devices, and lazily load optional v3 models in the native ML worker.
+- **Auto-stacking:** add RAW+JPEG pairing, filename-suffix stacking, and a manual auto-stack trigger.
+
+### 1.3.18 (2026-12-18)
 - **Desktop AI model downloads:** removed the synthetic `scan-split` placeholder artifact so code-only flatbed scan splitting no longer fails with HTTP 401 on macOS and other desktop workers, pinned newly mirrored Hugging Face commits (`nsfw_image_detection-ONNX`, `frameleaf-florence2-sam2.1`, `whisper-large-v3`), and excluded unmirrored placeholder models from desktop worker assignment.
 
 ### 1.3.17 (2026-12-17)
