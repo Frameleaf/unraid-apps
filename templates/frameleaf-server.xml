@@ -45,7 +45,10 @@ Before starting, create the frameleaf network and install frameleaf-postgres fro
   <Config Name="Database password" Target="DB_PASSWORD" Default="" Description="Use the same generated secret configured in PostgreSQL" Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="Machine learning" Target="FRAMELEAF_MACHINE_LEARNING_ENABLED" Default="" Description="Set false when no ML service is installed; leave blank for local, custom or remote ML" Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="Machine learning URL" Target="FRAMELEAF_MACHINE_LEARNING_URL" Default="http://frameleaf-ml:3003" Description="Optional ML container on the frameleaf network" Type="Variable" Display="advanced" Required="false" Mask="false">http://frameleaf-ml:3003</Config>
-  <Changes>### 1.3.19 (2026-12-18)
+  <Changes>### 1.3.20 (2026-12-18)
+- **Desktop AI stability &amp; routing parity:** remove extra repository metadata entries from the 16 v3 `Qwen2.5-VL-7B-Instruct` and `Qwen3.5-4B` desktop catalogue profiles so desktop workers no longer fail startup with `native_qwen_inventory_invalid`, align desktop model inventory filtering with Frameleaf Cloud and per-workload routing so Cloud-only or Server-routed workloads are not assigned to computers, and harden native ML preloading to quarantine a single failing binding instead of stopping the entire worker.
+
+### 1.3.19 (2026-12-18)
 - **Desktop AI routing &amp; hardware memory qualification:** filter desktop worker model inventories by server workload routing so desktop apps only load models explicitly routed to computers, enforce static hardware memory limits on the server and in Settings → Computers / Where Work Runs so incompatible models cannot be assigned exclusively to under-spec devices, and lazily load optional v3 models in the native ML worker.
 - **Auto-stacking:** add RAW+JPEG pairing, filename-suffix stacking, and a manual auto-stack trigger.
 
