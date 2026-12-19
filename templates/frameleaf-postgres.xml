@@ -3,7 +3,7 @@
   <Repository>ghcr.io/frameleaf/frameleaf-postgres:19.0-pgvector0.8.7@sha256:2f2403e2215ffbdec795220b63fd0c8bbbf52f5dc6114e2e2f7ecf651c95fde7</Repository>
   <Registry>https://github.com/orgs/Frameleaf/packages/container/package/frameleaf-postgres</Registry>
   <Shell>sh</Shell>
-  <DefaultTagDescription>The PostgreSQL 19 image of Frameleaf frameleaf-v1.3.22</DefaultTagDescription>
+  <DefaultTagDescription>The PostgreSQL 19 image of Frameleaf frameleaf-v1.3.23</DefaultTagDescription>
   <Network>frameleaf</Network>
   <Privileged>false</Privileged>
   <Project>https://frameleaf.app</Project>
@@ -33,7 +33,12 @@ New to self-hosting? Install Frameleaf Manager instead: it sets up the database,
   <Config Name="Database name" Target="POSTGRES_DB" Default="frameleaf" Description="Must match frameleaf-server's Database name" Type="Variable" Display="advanced" Required="true" Mask="false">frameleaf</Config>
   <Config Name="Data checksums" Target="POSTGRES_INITDB_ARGS" Default="--data-checksums" Description="Used once, when the database is first created; keep this value" Type="Variable" Display="advanced" Required="true" Mask="false">--data-checksums</Config>
   <Config Name="Data directory" Target="PGDATA" Default="/var/lib/postgresql/19/docker" Description="Where PostgreSQL 19 keeps its files inside the database folder; keep this value" Type="Variable" Display="advanced" Required="true" Mask="false">/var/lib/postgresql/19/docker</Config>
-  <Changes>### 1.3.22 (2026-12-19)
+  <Changes>### 1.3.23 (2026-12-19)
+- **iCloud sign-in:** Apple sometimes refuses the first step of a sign-in even when the password is right. Frameleaf now tries that step once more, the way Apple expects, instead of failing.
+- **Locked Apple accounts:** if Apple has locked an account, Frameleaf says so, links to Apple's unlock page and stops sending sign-ins that could keep it locked. Sign in again after you have unlocked it.
+- **iCloud downloads:** when your server can't keep up with checking and converting new photos and videos, the sync downloads fewer at once and gives the server time to catch up, then speeds up again by itself. Downloads already running are finished.
+
+### 1.3.22 (2026-12-19)
 - **Frameleaf Desktop:** a computer signed in to anyone's account can now help with that account's photos straight away. An administrator no longer has to approve it first. If a computer is already waiting, reopen Frameleaf on it.
 - **Work done on your computers:** connected computers can now write photo descriptions and check for sensitive photos. Videos are converted with settings made for each computer's own graphics hardware, and the quality setting now applies to them. Studio exports can be rendered on connected computers too, once a Frameleaf Desktop update adds it.
 - **Privacy:** another person's computer is never given work on your Locked photos, and text tasks such as search and the assistant stay off other people's computers. A computer you removed can be linked again by signing in again. If it used to help everyone, an administrator needs to turn that back on.

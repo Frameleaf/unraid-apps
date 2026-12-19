@@ -61,7 +61,12 @@ This is the official way to install Frameleaf on Unraid. Frameleaf Manager sets 
   <Config Name="Unraid Docker configuration" Target="/run/frameleaf-host/docker.cfg" Default="/boot/config/docker.cfg" Mode="ro" Description="Read-only Unraid appdata and Docker storage configuration." Type="Path" Display="advanced" Required="true" Mask="false">/boot/config/docker.cfg</Config>
   <Config Name="Unraid autostart file" Target="/run/frameleaf-host/unraid-autostart" Default="" Mode="rw" Description="Optional override. Leave blank: Manager automatically discovers and accesses Docker's existing Unraid autostart list for imports and recovery." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Autostart controller path" Target="MANAGER_UNRAID_AUTOSTART" Default="" Description="Optional override for an existing manual autostart mapping. Leave blank for automatic configuration." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
-  <Changes>### 1.3.22 (2026-12-19)
+  <Changes>### 1.3.23 (2026-12-19)
+- **iCloud sign-in:** Apple sometimes refuses the first step of a sign-in even when the password is right. Frameleaf now tries that step once more, the way Apple expects, instead of failing.
+- **Locked Apple accounts:** if Apple has locked an account, Frameleaf says so, links to Apple's unlock page and stops sending sign-ins that could keep it locked. Sign in again after you have unlocked it.
+- **iCloud downloads:** when your server can't keep up with checking and converting new photos and videos, the sync downloads fewer at once and gives the server time to catch up, then speeds up again by itself. Downloads already running are finished.
+
+### 1.3.22 (2026-12-19)
 - **Frameleaf Desktop:** a computer signed in to anyone's account can now help with that account's photos straight away. An administrator no longer has to approve it first. If a computer is already waiting, reopen Frameleaf on it.
 - **Work done on your computers:** connected computers can now write photo descriptions and check for sensitive photos. Videos are converted with settings made for each computer's own graphics hardware, and the quality setting now applies to them. Studio exports can be rendered on connected computers too, once a Frameleaf Desktop update adds it.
 - **Privacy:** another person's computer is never given work on your Locked photos, and text tasks such as search and the assistant stay off other people's computers. A computer you removed can be linked again by signing in again. If it used to help everyone, an administrator needs to turn that back on.
