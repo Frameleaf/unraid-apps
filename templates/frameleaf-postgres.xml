@@ -3,7 +3,7 @@
   <Repository>ghcr.io/frameleaf/frameleaf-postgres:19.0-pgvector0.8.7@sha256:2f2403e2215ffbdec795220b63fd0c8bbbf52f5dc6114e2e2f7ecf651c95fde7</Repository>
   <Registry>https://github.com/orgs/Frameleaf/packages/container/package/frameleaf-postgres</Registry>
   <Shell>sh</Shell>
-  <DefaultTagDescription>The PostgreSQL 19 image of Frameleaf frameleaf-v1.3.21</DefaultTagDescription>
+  <DefaultTagDescription>The PostgreSQL 19 image of Frameleaf frameleaf-v1.3.22</DefaultTagDescription>
   <Network>frameleaf</Network>
   <Privileged>false</Privileged>
   <Project>https://frameleaf.app</Project>
@@ -33,7 +33,19 @@ New to self-hosting? Install Frameleaf Manager instead: it sets up the database,
   <Config Name="Database name" Target="POSTGRES_DB" Default="frameleaf" Description="Must match frameleaf-server's Database name" Type="Variable" Display="advanced" Required="true" Mask="false">frameleaf</Config>
   <Config Name="Data checksums" Target="POSTGRES_INITDB_ARGS" Default="--data-checksums" Description="Used once, when the database is first created; keep this value" Type="Variable" Display="advanced" Required="true" Mask="false">--data-checksums</Config>
   <Config Name="Data directory" Target="PGDATA" Default="/var/lib/postgresql/19/docker" Description="Where PostgreSQL 19 keeps its files inside the database folder; keep this value" Type="Variable" Display="advanced" Required="true" Mask="false">/var/lib/postgresql/19/docker</Config>
-  <Changes>### 1.3.21 (2026-12-19)
+  <Changes>### 1.3.22 (2026-12-19)
+- **Frameleaf Desktop:** a computer signed in to anyone's account can now help with that account's photos straight away. An administrator no longer has to approve it first. If a computer is already waiting, reopen Frameleaf on it.
+- **Work done on your computers:** connected computers can now write photo descriptions and check for sensitive photos. Videos are converted with settings made for each computer's own graphics hardware, and the quality setting now applies to them. Studio exports can be rendered on connected computers too, once a Frameleaf Desktop update adds it.
+- **Privacy:** another person's computer is never given work on your Locked photos, and text tasks such as search and the assistant stay off other people's computers. A computer you removed can be linked again by signing in again. If it used to help everyone, an administrator needs to turn that back on.
+- **Automations:** after you answer No, or a question expires, the steps that depended on it don't run. Runs that have started are no longer dropped without a reason, and "Photo is added" no longer runs again when you refresh a photo's details.
+- **Edited videos:** chapters, people and moments now appear at the right time after you trim a video or change its speed.
+- **Shared albums:** members and visitors only see a cover they can open, and covers load faster in large libraries.
+- **Lightroom and connected apps:** updating a photo keeps the original in the trash so you can restore it, and keeps the edits and tags you made in Frameleaf. The updated Lightroom plug-in sends only what changed. After you install it, photos published with the earlier plug-in upload once more the next time you republish them.
+- **Stacks:** RAW and JPEG bursts are now grouped into one stack, and stacks you arranged yourself are left alone.
+- **HDR and Content Credentials:** HDR photos that couldn't be prepared before are tried again, and the Content Credentials scan picks up where it left off.
+- **Frameleaf Manager:** starting fresh with a new thumbnails folder now copies the files that can't be made again, such as restorations and developed versions. Frameleaf is unavailable while they copy. If you already started fresh, those files are still in the old folder, so keep it until you have copied them across.
+
+### 1.3.21 (2026-12-19)
 - **Apple Photos edits:** photos and videos you edited in Apple Photos now show the edited version, with the original kept beneath it. This works for iPhone backup, iCloud sync, uploads and folder imports. Uploading a folder from the web also keeps Apple's `.AAE` edit files with their photos.
 - **Album covers:** Frameleaf picks better covers, preferring favourites, high ratings and Best Photos, and sets a missing cover right away, including for collections of albums. People you share with never see a locked or hidden photo as a cover.
 - **Best Photos:** scoring now looks at sharpness and at eyes in portraits, leaves out images that aren't photos, and keeps bursts from filling the results.
