@@ -45,7 +45,16 @@ Before starting, create the frameleaf network and install frameleaf-postgres fro
   <Config Name="Database password" Target="DB_PASSWORD" Default="" Description="Use the same generated secret configured in PostgreSQL" Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="Machine learning" Target="FRAMELEAF_MACHINE_LEARNING_ENABLED" Default="" Description="Set false when no ML service is installed; leave blank for local, custom or remote ML" Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="Machine learning URL" Target="FRAMELEAF_MACHINE_LEARNING_URL" Default="http://frameleaf-ml:3003" Description="Optional ML container on the frameleaf network" Type="Variable" Display="advanced" Required="false" Mask="false">http://frameleaf-ml:3003</Config>
-  <Changes>### 1.3.20 (2026-12-18)
+  <Changes>### 1.3.21 (2026-12-19)
+- **Apple Photos edits:** photos and videos you edited in Apple Photos now show the edited version, with the original kept beneath it. This works for iPhone backup, iCloud sync, uploads and folder imports. Uploading a folder from the web also keeps Apple's `.AAE` edit files with their photos.
+- **Album covers:** Frameleaf picks better covers, preferring favourites, high ratings and Best Photos, and sets a missing cover right away, including for collections of albums. People you share with never see a locked or hidden photo as a cover.
+- **Best Photos:** scoring now looks at sharpness and at eyes in portraits, leaves out images that aren't photos, and keeps bursts from filling the results.
+- **Top bar:** hide Boards, Clients or Studio from the top bar in your account preferences.
+- **Viewing photos:** closing a photo returns you to the same place in your library, and opening and closing is smoother.
+- **Home connection:** servers running in Docker now tell Frameleaf Cloud their home address, so apps and Frameleaf Desktop can find them on your network, and a busy server stays checked in.
+- **Computers:** the server, the settings page and Frameleaf Desktop now agree on which models fit a computer's graphics memory, including PCs with several graphics cards.
+
+### 1.3.20 (2026-12-18)
 - **Desktop AI stability &amp; routing parity:** remove extra repository metadata entries from the 16 v3 `Qwen2.5-VL-7B-Instruct` and `Qwen3.5-4B` desktop catalogue profiles so desktop workers no longer fail startup with `native_qwen_inventory_invalid`, align desktop model inventory filtering with Frameleaf Cloud and per-workload routing so Cloud-only or Server-routed workloads are not assigned to computers, and harden native ML preloading to quarantine a single failing binding instead of stopping the entire worker.
 
 ### 1.3.19 (2026-12-18)

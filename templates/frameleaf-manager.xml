@@ -61,7 +61,16 @@ This is the official way to install Frameleaf on Unraid. Frameleaf Manager sets 
   <Config Name="Unraid Docker configuration" Target="/run/frameleaf-host/docker.cfg" Default="/boot/config/docker.cfg" Mode="ro" Description="Read-only Unraid appdata and Docker storage configuration." Type="Path" Display="advanced" Required="true" Mask="false">/boot/config/docker.cfg</Config>
   <Config Name="Unraid autostart file" Target="/run/frameleaf-host/unraid-autostart" Default="" Mode="rw" Description="Optional override. Leave blank: Manager automatically discovers and accesses Docker's existing Unraid autostart list for imports and recovery." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Autostart controller path" Target="MANAGER_UNRAID_AUTOSTART" Default="" Description="Optional override for an existing manual autostart mapping. Leave blank for automatic configuration." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
-  <Changes>### 1.3.17 (2026-12-17)
+  <Changes>### 1.3.21 (2026-12-19)
+- **Apple Photos edits:** photos and videos you edited in Apple Photos now show the edited version, with the original kept beneath it. This works for iPhone backup, iCloud sync, uploads and folder imports. Uploading a folder from the web also keeps Apple's `.AAE` edit files with their photos.
+- **Album covers:** Frameleaf picks better covers, preferring favourites, high ratings and Best Photos, and sets a missing cover right away, including for collections of albums. People you share with never see a locked or hidden photo as a cover.
+- **Best Photos:** scoring now looks at sharpness and at eyes in portraits, leaves out images that aren't photos, and keeps bursts from filling the results.
+- **Top bar:** hide Boards, Clients or Studio from the top bar in your account preferences.
+- **Viewing photos:** closing a photo returns you to the same place in your library, and opening and closing is smoother.
+- **Home connection:** servers running in Docker now tell Frameleaf Cloud their home address, so apps and Frameleaf Desktop can find them on your network, and a busy server stays checked in.
+- **Computers:** the server, the settings page and Frameleaf Desktop now agree on which models fit a computer's graphics memory, including PCs with several graphics cards.
+
+### 1.3.17 (2026-12-17)
 - **Desktop GPU expansion:** Frameleaf Desktop GPUs can now run captions, OCR, face &amp; pet recognition, visual search, restoration, video transcoding, and speech transcription with higher-accuracy models when a paired desktop computer is available, while preserving automatic NAS and Frameleaf Cloud options.
 - **Linked computers:** remove a linked computer directly from **Settings &gt; Computers**.
 - **Content credentials:** read and display C2PA content credentials in the library.
