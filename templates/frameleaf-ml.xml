@@ -36,7 +36,19 @@ Model downloads need internet access. Machine learning runs on the CPU by defaul
   <Config Name="Graphics device" Target="/dev/dri" Default="" Description="Optional. For latest-openvino (Intel) or latest-rocm (AMD), enter /dev/dri. Leave blank for the CPU or NVIDIA" Type="Device" Display="always" Required="false" Mask="false"></Config>
   <Config Name="AMD compute device" Target="/dev/kfd" Default="" Description="Optional. For latest-rocm (AMD), enter /dev/kfd as well as the graphics device. Leave blank otherwise" Type="Device" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="NVIDIA GPU" Target="NVIDIA_VISIBLE_DEVICES" Default="" Description="Optional. For latest-cuda, enter all or the GPU UUID shown by the Nvidia Driver plugin, and add --runtime=nvidia to Extra Parameters. Leave blank otherwise" Type="Variable" Display="always" Required="false" Mask="false"></Config>
-  <Changes>### 1.3.23 (2026-12-19)
+  <Changes>### 1.3.24 (2026-12-20)
+- **Faster processing:** new photos and videos need fewer passes to prepare. Colours and picture quality are worked out while the thumbnail is made, eyes are scored while faces are found, and searches for pets, smart albums and tags no longer repeat the same work for every photo.
+- **Fewer failed jobs:** background work, connected computers, iCloud sync, Studio and Buddy Backup no longer hold each other up in the database, which made jobs wait or fail on busy servers. Video thumbnails no longer time out while long videos are being converted.
+- **Smaller servers:** Frameleaf now fits its work to the memory it has, so servers with little memory load fewer models at once and stay responsive.
+- **Fewer disk scans:** overnight checks for missing and untracked files share one pass over your storage instead of several.
+- **Missing drives:** if a drive or network folder drops out during a library scan, its photos are no longer moved to the Trash. Reports of missing files clear again once the files are back.
+- **Check every file again:** files that haven't changed only have their details read again. Previews, faces, search and video conversion run again only for files that did change.
+- **Album covers:** you can pick any of your own Locked photos as an album cover. Only you see it, and only after you enter your PIN. Locking a photo that is already your album's cover keeps it there.
+- **Partner sharing:** shared albums now arrive in the same collections, with the same icons and colours, and follow your changes until your partner makes their own. Albums your partner deleted don't come back. Albums already shared are rearranged the next time you edit or move them, or save what you share.
+- **Connected computers:** a computer you remove now leaves every household list too, and works properly when you link it again.
+- **Privacy:** a photo you lock while its faces are being recognised never creates a person, and album covers update on your other devices when you lock or unlock them.
+
+### 1.3.23 (2026-12-19)
 - **iCloud sign-in:** Apple sometimes refuses the first step of a sign-in even when the password is right. Frameleaf now tries that step once more, the way Apple expects, instead of failing.
 - **Locked Apple accounts:** if Apple has locked an account, Frameleaf says so, links to Apple's unlock page and stops sending sign-ins that could keep it locked. Sign in again after you have unlocked it.
 - **iCloud downloads:** when your server can't keep up with checking and converting new photos and videos, the sync downloads fewer at once and gives the server time to catch up, then speeds up again by itself. Downloads already running are finished.
