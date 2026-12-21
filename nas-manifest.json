@@ -1,17 +1,15 @@
 {
   "schemaVersion": 3,
-  "tag": "frameleaf-v1.3.24",
-  "sourceCommit": "4eac5d2ba53f0e284e0e9d985ff456cf44c02487",
-  "buildRun": "https://github.com/Frameleaf/frameleaf-app/actions/runs/50596810538",
+  "tag": "frameleaf-v1.4.0",
+  "sourceCommit": "0179a38e95464f85cafecdee9b0d353893bbdebe",
+  "buildRun": "https://github.com/Frameleaf/frameleaf-app/actions/runs/50787936409",
   "images": {
-    "server": "ghcr.io/frameleaf/frameleaf-server@sha256:251134277562e6b45457b7ecb02d1ba2e19e6ab41970f06eed84af55d65f7d4c",
-    "machineLearning": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:ce771719a400fa1dac1585cb8f3043fa87c0c8eaa3775c639d87c3b8828f1c0c",
+    "server": "ghcr.io/frameleaf/frameleaf-server@sha256:da54193999cc0b99001c48f67919a8bd1bfa2baf6ff5bd3e3db23f9a410f1077",
+    "machineLearning": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:acfb14e98a7372eb08dd1f53a084cfbf3ccbe722fb52711eafd34c49ecfbe8c4",
     "machineLearningVariants": {
-      "cuda": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:d86b988a11f2c1a118411234f5f360eb1de0a7d6d19ad1fdf87daf468715d4f4",
-      "openvino": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:f859822e7c2b60613e18207617cce6c22ad8bed6e2aededc81f1da0b4cece44e",
-      "armnn": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:1e14791ab020f0c217ef527d61269d95778c76d0e285d75724b3db6805c9ad4c",
-      "rknn": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:a51fc152b3446b4ea229d27b7c9d02fb26e59a2b45984a0f4dfa962e7f4eda01",
-      "rocm": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:dfe4ab4b73e35d744f5801b5d9d504c1b36cdaab0e825df1e2e26987e9b01b7a"
+      "cuda": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:a5799c6b3c835fc027a1b5728a574c3e2f619c0547bf8805ca7563c3d5a0a929",
+      "openvino": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:d00c2727ef6af815f3a040f885f4747ef2d4d33728d658d676495b218c80633e",
+      "rocm": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:9681e573a6543861b6d76c8cd5b89098ffe599d1727df92558385527b66ceee6"
     },
     "machineLearningVariantPlatforms": {
       "cuda": [
@@ -20,12 +18,6 @@
       ],
       "openvino": [
         "linux/amd64"
-      ],
-      "armnn": [
-        "linux/arm64"
-      ],
-      "rknn": [
-        "linux/arm64"
       ],
       "rocm": [
         "linux/amd64"

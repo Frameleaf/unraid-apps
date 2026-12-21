@@ -3,7 +3,7 @@
   <Repository>ghcr.io/frameleaf/frameleaf-postgres:19.0-pgvector0.8.7@sha256:2f2403e2215ffbdec795220b63fd0c8bbbf52f5dc6114e2e2f7ecf651c95fde7</Repository>
   <Registry>https://github.com/orgs/Frameleaf/packages/container/package/frameleaf-postgres</Registry>
   <Shell>sh</Shell>
-  <DefaultTagDescription>The PostgreSQL 19 image of Frameleaf frameleaf-v1.3.24</DefaultTagDescription>
+  <DefaultTagDescription>The PostgreSQL 19 image of Frameleaf frameleaf-v1.4.0</DefaultTagDescription>
   <Network>frameleaf</Network>
   <Privileged>false</Privileged>
   <Project>https://frameleaf.app</Project>
@@ -33,7 +33,15 @@ New to self-hosting? Install Frameleaf Manager instead: it sets up the database,
   <Config Name="Database name" Target="POSTGRES_DB" Default="frameleaf" Description="Must match frameleaf-server's Database name" Type="Variable" Display="advanced" Required="true" Mask="false">frameleaf</Config>
   <Config Name="Data checksums" Target="POSTGRES_INITDB_ARGS" Default="--data-checksums" Description="Used once, when the database is first created; keep this value" Type="Variable" Display="advanced" Required="true" Mask="false">--data-checksums</Config>
   <Config Name="Data directory" Target="PGDATA" Default="/var/lib/postgresql/19/docker" Description="Where PostgreSQL 19 keeps its files inside the database folder; keep this value" Type="Variable" Display="advanced" Required="true" Mask="false">/var/lib/postgresql/19/docker</Config>
-  <Changes>### 1.3.24 (2026-12-20)
+  <Changes>### 1.4.0 (2026-12-21)
+- **IMPORTANT — UPDATE FRAMELEAF MANAGER TO 1.4.0 FIRST:** Frameleaf 1.4.0 breaks updates from older Manager versions. You **must** update Frameleaf Manager to **1.4.0** before updating the Frameleaf server so generated Compose configurations use `FRAMELEAF_CONFIG_FILE`, `FRAMELEAF_MEDIA_LOCATION`, and `FRAMELEAF_LOG_LEVEL` automatically and translate saved `IMMICH_*` container overrides.
+- **Unified 1.4.0 architecture and performance:** streamlined server startup, media pipelines, worker coordination, typed OpenAPI SDK, and native Svelte 5 UI components across server, web, CLI, Manager, desktop, and mobile apps.
+- **Canonical `FRAMELEAF_*` environment variables:** all configuration variables now use the `FRAMELEAF_*` namespace exclusively. Server, machine-learning worker, and CLI processes fail fast at startup if any retired `IMMICH_*` variable is still set (while machine-learning settings use `MACHINE_LEARNING_*`), so legacy configuration or authentication settings are never silently ignored.
+- **Refreshed session cookies and coordinated client upgrade:** upgrade Frameleaf Desktop, iOS, and Android clients to 1.4.0 together with the server. Web users will be prompted to sign in once after upgrading as session cookies switch to the `frameleaf_*` namespace.
+- **Streamlined machine-learning targets:** focused hardware support on CPU, CUDA, ROCm, and OpenVINO containers, retiring the experimental ArmNN and RKNN build targets.
+- **Focused localization:** shipped 11 fully maintained interface languages (`en`, `fr`, `es`, `de`, `it`, `pt`, `nl`, `pl`, `sv`, `da`, `nb_NO`) across web, server emails, and notifications; previously selected locales outside that set fall back cleanly to English.
+
+### 1.3.24 (2026-12-20)
 - **Faster processing:** new photos and videos need fewer passes to prepare. Colours and picture quality are worked out while the thumbnail is made, eyes are scored while faces are found, and searches for pets, smart albums and tags no longer repeat the same work for every photo.
 - **Fewer failed jobs:** background work, connected computers, iCloud sync, Studio and Buddy Backup no longer hold each other up in the database, which made jobs wait or fail on busy servers. Video thumbnails no longer time out while long videos are being converted.
 - **Smaller servers:** Frameleaf now fits its work to the memory it has, so servers with little memory load fewer models at once and stay responsive.
