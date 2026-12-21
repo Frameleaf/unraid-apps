@@ -2,18 +2,27 @@
 
 ## Frameleaf
 
-The `frameleaf-*.jpg` screenshots are the product images published on
-[frameleaf.app](https://frameleaf.app) and in the Frameleaf/frameleaf-app README,
-converted to JPEG on 2026-11-03 because Community Apps only proxies GitHub-hosted
-images. They show demonstration data.
+The `frameleaf-*.jpg` screenshots are the web app screenshots published on
+[frameleaf.app](https://frameleaf.app/apps/web/) and in the Frameleaf/frameleaf-app README,
+converted to 1600x1000 JPEG on 2026-12-21 because Community Apps only proxies GitHub-hosted
+images. They show demonstration data: the sample family library, real photographs used
+under a commercial stock licence.
 
 - `frameleaf-library.jpg`: library in the web app.
 - `frameleaf-search.jpg`: search in plain words.
+- `frameleaf-assistant.jpg`: Frameleaf Assistant answering a question.
 - `frameleaf-people.jpg`: people and pets.
+- `frameleaf-places.jpg`: places and landmarks.
 - `frameleaf-memories.jpg`: the memory player.
-- `frameleaf-editor.jpg`: the photo editor with masks.
+- `frameleaf-family-archive.jpg`: splitting a scan into photos.
+- `frameleaf-editor.jpg`: enhance and repair in the photo editor.
+- `frameleaf-generate.jpg`: bringing someone in from another photo.
 - `frameleaf-studio.jpg`: Studio timeline editing.
 - `frameleaf-boards.jpg`: Boards filtered by colour.
+- `frameleaf-sharing.jpg`: a shared family space.
+- `frameleaf-backups.jpg`: Cloud backup.
+- `frameleaf-computers.jpg`: computers that share the work.
+- `frameleaf-command-center.jpg`: the Command Center overview.
 - `frameleaf-apple-tv.jpg`: Frameleaf Home on Apple TV.
 
 ## Frameleaf Manager
