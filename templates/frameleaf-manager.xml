@@ -33,11 +33,19 @@ This is the official way to install Frameleaf on Unraid. Frameleaf Manager sets 
   <Photo>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-library.jpg</Photo>
   <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-library.jpg</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-search.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-assistant.jpg</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-people.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-places.jpg</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-memories.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-family-archive.jpg</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-editor.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-generate.jpg</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-studio.jpg</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-boards.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-sharing.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-backups.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-computers.jpg</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-command-center.jpg</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/frameleaf-apple-tv.jpg</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/Frameleaf/unraid-apps/main/images/manager-overview.jpg</Screenshot>
   <Video>https://www.youtube.com/watch?v=rNgyZZoZoEg</Video>
@@ -61,7 +69,17 @@ This is the official way to install Frameleaf on Unraid. Frameleaf Manager sets 
   <Config Name="Unraid Docker configuration" Target="/run/frameleaf-host/docker.cfg" Default="/boot/config/docker.cfg" Mode="ro" Description="Read-only Unraid appdata and Docker storage configuration." Type="Path" Display="advanced" Required="true" Mask="false">/boot/config/docker.cfg</Config>
   <Config Name="Unraid autostart file" Target="/run/frameleaf-host/unraid-autostart" Default="" Mode="rw" Description="Optional override. Leave blank: Manager automatically discovers and accesses Docker's existing Unraid autostart list for imports and recovery." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Autostart controller path" Target="MANAGER_UNRAID_AUTOSTART" Default="" Description="Optional override for an existing manual autostart mapping. Leave blank for automatic configuration." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
-  <Changes>### 1.4.0 (2026-12-21)
+  <Changes>### 1.4.1 (2026-12-22)
+- **IMPORTANT — UPDATE FRAMELEAF MANAGER TO 1.4.0 OR 1.4.1 FIRST (IF UPGRADING FROM BEFORE 1.4.0):** Frameleaf 1.4.x fails fast at startup if any retired `IMMICH_*` container variable is still passed. If you are upgrading directly from a pre-1.4.0 release, you **must** update Frameleaf Manager to **1.4.0** or **1.4.1** before updating the Frameleaf server so generated Compose configurations use `FRAMELEAF_CONFIG_FILE`, `FRAMELEAF_MEDIA_LOCATION`, and `FRAMELEAF_LOG_LEVEL` automatically and translate saved `IMMICH_*` container overrides.
+- **Security and privacy hardening:** tightened database backup `psql` command guards and credentials handling, restricted FFmpeg/FFprobe protocol whitelists and playlist demuxers, enforced OAuth/API-key scopes and `UserVisibility` boundaries across sharing and exports, added OAuth/LAN ML SSRF guards, revoked sessions on admin password reset, rate-limited password changes, and hardened Lightroom and Raycast integrations.
+- **Prints &amp; Cloud Store readiness:** removed production sandbox payment bypasses, enforced Cloud Store idempotency and explicit consent checks, validated checkout and return URLs, removed silent fake Walgreens store fallbacks, and fixed print receipt and order settlement flows.
+- **iCloud sync engine &amp; controls:** shipped upgraded transfer engine with signed-URL caching, sparse-range resume, live transfer progress and ETA, sync filters, quiet hours, scheduled and global bandwidth caps, SMS 2FA fallback, edited Live Photo pairing, burst stack grouping, opt-in iCloud People name seeding, admin bridge diagnostics, queue controls, and session expiry alerts.
+- **Web viewer, Memories &amp; Sharing:** replaced legacy video controls with native Frameleaf video controls, streamlined viewer layout with Sharing panel and zoom pill, shipped editorial Memories highlights rail and Explore hub, fixed shared-space linked album counts/map/downloads, and hardened viewer shortcuts, pointer cleanup, account-scoped state, and accessibility.
+- **Studio, ML &amp; server reliability:** calibrated SigLIP thresholds across zero-shot tagging and visual Smart Albums, hardened Studio Movie audio fallbacks, chunked Parakeet transcription, capped ML upload/decompression inputs, shared ONNX sessions for MusicGen/VoiceCleanup, bounded memory backfill and manual video queues, and fixed Date Doctor and storage-move edge cases.
+- **Frameleaf Manager, Docker &amp; localization:** added cosign key-rotation verification, guarded Manager backup restores and rollback secret/setting sync on disk, added a Manager container `HEALTHCHECK`, tightened Compose defaults, and completed localization polish across all 11 supported languages (web, server emails, and notifications).
+- **Release-candidate polish:** search now supports `-word` to leave things out, and video moments and Explore cards follow your search; editing, sharing and Workspaces fixes (Create for members, link previews, Boards counts, Prints drafts); the map keeps its place and opens markers with Enter; Best Photos and Duplicates runs planned for tonight show under "Also tonight" with a Cancel; plus viewer, Things to fix, iCloud removal, phone duplicate review and settings search fixes.
+
+### 1.4.0 (2026-12-21)
 - **IMPORTANT — UPDATE FRAMELEAF MANAGER TO 1.4.0 FIRST:** Frameleaf 1.4.0 breaks updates from older Manager versions. You **must** update Frameleaf Manager to **1.4.0** before updating the Frameleaf server so generated Compose configurations use `FRAMELEAF_CONFIG_FILE`, `FRAMELEAF_MEDIA_LOCATION`, and `FRAMELEAF_LOG_LEVEL` automatically and translate saved `IMMICH_*` container overrides.
 - **Unified 1.4.0 architecture and performance:** streamlined server startup, media pipelines, worker coordination, typed OpenAPI SDK, and native Svelte 5 UI components across server, web, CLI, Manager, desktop, and mobile apps.
 - **Canonical `FRAMELEAF_*` environment variables:** all configuration variables now use the `FRAMELEAF_*` namespace exclusively. Server, machine-learning worker, and CLI processes fail fast at startup if any retired `IMMICH_*` variable is still set (while machine-learning settings use `MACHINE_LEARNING_*`), so legacy configuration or authentication settings are never silently ignored.
