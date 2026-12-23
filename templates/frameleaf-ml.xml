@@ -39,7 +39,20 @@ Model downloads need internet access. Machine learning runs on the CPU by defaul
   <Config Name="Graphics device" Target="/dev/dri" Default="" Description="Optional. For latest-openvino (Intel) or latest-rocm (AMD), enter /dev/dri. Leave blank for the CPU or NVIDIA" Type="Device" Display="always" Required="false" Mask="false"></Config>
   <Config Name="AMD compute device" Target="/dev/kfd" Default="" Description="Optional. For latest-rocm (AMD), enter /dev/kfd as well as the graphics device. Leave blank otherwise" Type="Device" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="NVIDIA GPU" Target="NVIDIA_VISIBLE_DEVICES" Default="" Description="Optional. For latest-cuda, enter all or the GPU UUID shown by the Nvidia Driver plugin, and add --runtime=nvidia to Extra Parameters. Leave blank otherwise" Type="Variable" Display="always" Required="false" Mask="false"></Config>
-  <Changes>### 1.4.1 (2026-12-22)
+  <Changes>### 1.4.4 (2026-12-23)
+- **Map:** you can zoom in much closer, so photos taken near each other no longer sit on top of one another, and a photo's bubble grows under the pointer or keyboard focus so you can see what it is before opening it.
+- **Photo viewer:** moving to the next or previous photo with the arrow keys or buttons no longer slides sideways, so going quickly through photos looks steady. Swiping is unchanged.
+- **Settings overview:** the Frameleaf Cloud card now says when a link has ended, instead of "Not linked".
+- **20 more languages:** Frameleaf now comes in 31 languages across the web app, emails and notifications, adding Chinese (Simplified and Traditional), Hindi, Arabic, Bengali, Russian, Indonesian, Urdu, Japanese, Marathi, Vietnamese, Telugu, Turkish, Swahili, Filipino, Tamil, Persian, Korean, Malay and Thai.
+- **Background work counts:** failed work for photos that have since been deleted is no longer counted, so Background work and the Overview agree with Activity.
+- **Database backups on slow NAS disks:** a backup no longer stops after about a minute with "Job deadline or lease expired" while it is still copying. Long jobs now keep their place for up to five minutes between check-ins, and a failed check-in is written to the log.
+- **Person covers change right away:** choosing a new cover photo for a person now shows straight away, instead of waiting behind every photo still due a thumbnail.
+- **Search:** "Moments in your videos" now follows the filters you set, and colour search finds the darker greens of grass and forest.
+- **Downloads:** "Download original" now says plainly that JPEG and Web size are made from the photo as it was added, without edits. The Web size estimate is based on the photo itself, and a Web size copy is never bigger than the original.
+- **Prints:** opening the Prints page directly by its address no longer shows an error.
+- **Library page:** a calmer year chart and quick filters, Highlights &amp; Memories without a box around them, round people photos, and a real colour histogram in the info panel.
+
+### 1.4.1 (2026-12-22)
 - **IMPORTANT — UPDATE FRAMELEAF MANAGER TO 1.4.0 OR 1.4.1 FIRST (IF UPGRADING FROM BEFORE 1.4.0):** Frameleaf 1.4.x fails fast at startup if any retired `IMMICH_*` container variable is still passed. If you are upgrading directly from a pre-1.4.0 release, you **must** update Frameleaf Manager to **1.4.0** or **1.4.1** before updating the Frameleaf server so generated Compose configurations use `FRAMELEAF_CONFIG_FILE`, `FRAMELEAF_MEDIA_LOCATION`, and `FRAMELEAF_LOG_LEVEL` automatically and translate saved `IMMICH_*` container overrides.
 - **Security and privacy hardening:** tightened database backup `psql` command guards and credentials handling, restricted FFmpeg/FFprobe protocol whitelists and playlist demuxers, enforced OAuth/API-key scopes and `UserVisibility` boundaries across sharing and exports, added OAuth/LAN ML SSRF guards, revoked sessions on admin password reset, rate-limited password changes, and hardened Lightroom and Raycast integrations.
 - **Prints &amp; Cloud Store readiness:** removed production sandbox payment bypasses, enforced Cloud Store idempotency and explicit consent checks, validated checkout and return URLs, removed silent fake Walgreens store fallbacks, and fixed print receipt and order settlement flows.
