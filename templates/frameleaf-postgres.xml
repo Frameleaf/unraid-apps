@@ -3,7 +3,7 @@
   <Repository>ghcr.io/frameleaf/frameleaf-postgres:19.0-pgvector0.8.7@sha256:2f2403e2215ffbdec795220b63fd0c8bbbf52f5dc6114e2e2f7ecf651c95fde7</Repository>
   <Registry>https://github.com/orgs/Frameleaf/packages/container/package/frameleaf-postgres</Registry>
   <Shell>sh</Shell>
-  <DefaultTagDescription>The PostgreSQL 19 image of Frameleaf frameleaf-v1.4.4</DefaultTagDescription>
+  <DefaultTagDescription>The PostgreSQL 19 image of Frameleaf frameleaf-v1.4.5</DefaultTagDescription>
   <Network>frameleaf</Network>
   <Privileged>false</Privileged>
   <Project>https://frameleaf.app</Project>
@@ -33,7 +33,14 @@ New to self-hosting? Install Frameleaf Manager instead: it sets up the database,
   <Config Name="Database name" Target="POSTGRES_DB" Default="frameleaf" Description="Must match frameleaf-server's Database name" Type="Variable" Display="advanced" Required="true" Mask="false">frameleaf</Config>
   <Config Name="Data checksums" Target="POSTGRES_INITDB_ARGS" Default="--data-checksums" Description="Used once, when the database is first created; keep this value" Type="Variable" Display="advanced" Required="true" Mask="false">--data-checksums</Config>
   <Config Name="Data directory" Target="PGDATA" Default="/var/lib/postgresql/19/docker" Description="Where PostgreSQL 19 keeps its files inside the database folder; keep this value" Type="Variable" Display="advanced" Required="true" Mask="false">/var/lib/postgresql/19/docker</Config>
-  <Changes>### 1.4.4 (2026-12-23)
+  <Changes>### 1.4.5 (2026-12-23)
+- **Desktop AI processing is fast again:** a connected Frameleaf Desktop no longer slows to about one photo a minute. The server stopped freezing for seconds at a time and restarting its background worker, smart search no longer waits five minutes after a restart before work resumes, zero-shot tagging encodes its labels once instead of once per job, and label text that the desktop can't answer in time is now encoded on the server correctly instead of failing.
+- **Cloud settings say what is really on:** the consent notice says cloud processing is on only once turning it on is saved, Cloud Backup coverage tells "not set up" and "needs a plan" apart from a check that couldn't be made, agreeing to smart search or faces on Frameleaf Cloud lets that work run there, and Recent cloud work lists every cloud job as it ended, with its model, estimate and charge.
+- **Video lengths in Cloud estimates and restoration:** a 15-second video is no longer read as 15,000 seconds, so Cloud estimates, restoration previews and Studio media facts use the right length.
+- **Studio imports:** transcription, cutout and stabilise work on files imported into a Studio project, and their Cloud estimate no longer fails.
+- **Studio voice-over:** Frameleaf Cloud no longer offers a voice-over model, because voice-over runs on your device only.
+
+### 1.4.4 (2026-12-23)
 - **Map:** you can zoom in much closer, so photos taken near each other no longer sit on top of one another, and a photo's bubble grows under the pointer or keyboard focus so you can see what it is before opening it.
 - **Photo viewer:** moving to the next or previous photo with the arrow keys or buttons no longer slides sideways, so going quickly through photos looks steady. Swiping is unchanged.
 - **Settings overview:** the Frameleaf Cloud card now says when a link has ended, instead of "Not linked".
