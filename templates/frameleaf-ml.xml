@@ -39,7 +39,10 @@ Model downloads need internet access. Machine learning runs on the CPU by defaul
   <Config Name="Graphics device" Target="/dev/dri" Default="" Description="Optional. For latest-openvino (Intel) or latest-rocm (AMD), enter /dev/dri. Leave blank for the CPU or NVIDIA" Type="Device" Display="always" Required="false" Mask="false"></Config>
   <Config Name="AMD compute device" Target="/dev/kfd" Default="" Description="Optional. For latest-rocm (AMD), enter /dev/kfd as well as the graphics device. Leave blank otherwise" Type="Device" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="NVIDIA GPU" Target="NVIDIA_VISIBLE_DEVICES" Default="" Description="Optional. For latest-cuda, enter all or the GPU UUID shown by the Nvidia Driver plugin, and add --runtime=nvidia to Extra Parameters. Leave blank otherwise" Type="Variable" Display="always" Required="false" Mask="false"></Config>
-  <Changes>### 1.4.7 (2026-12-24)
+  <Changes>### 1.4.8 (2026-12-24)
+- **Holiday enhancement.**
+
+### 1.4.7 (2026-12-24)
 - **Holiday enhancement.**
 - **New photos become searchable sooner:** they no longer wait behind a long backlog of follow-up work, so a connected desktop gets photos to process right away.
 - **Secure home address:** it now uses the HTTPS port you chose, instead of always showing 2443.

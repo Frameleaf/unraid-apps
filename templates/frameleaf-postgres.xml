@@ -3,7 +3,7 @@
   <Repository>ghcr.io/frameleaf/frameleaf-postgres:19.0-pgvector0.8.7@sha256:2f2403e2215ffbdec795220b63fd0c8bbbf52f5dc6114e2e2f7ecf651c95fde7</Repository>
   <Registry>https://github.com/orgs/Frameleaf/packages/container/package/frameleaf-postgres</Registry>
   <Shell>sh</Shell>
-  <DefaultTagDescription>The PostgreSQL 19 image of Frameleaf frameleaf-v1.4.7</DefaultTagDescription>
+  <DefaultTagDescription>The PostgreSQL 19 image of Frameleaf frameleaf-v1.4.8</DefaultTagDescription>
   <Network>frameleaf</Network>
   <Privileged>false</Privileged>
   <Project>https://frameleaf.app</Project>
@@ -33,7 +33,10 @@ New to self-hosting? Install Frameleaf Manager instead: it sets up the database,
   <Config Name="Database name" Target="POSTGRES_DB" Default="frameleaf" Description="Must match frameleaf-server's Database name" Type="Variable" Display="advanced" Required="true" Mask="false">frameleaf</Config>
   <Config Name="Data checksums" Target="POSTGRES_INITDB_ARGS" Default="--data-checksums" Description="Used once, when the database is first created; keep this value" Type="Variable" Display="advanced" Required="true" Mask="false">--data-checksums</Config>
   <Config Name="Data directory" Target="PGDATA" Default="/var/lib/postgresql/19/docker" Description="Where PostgreSQL 19 keeps its files inside the database folder; keep this value" Type="Variable" Display="advanced" Required="true" Mask="false">/var/lib/postgresql/19/docker</Config>
-  <Changes>### 1.4.7 (2026-12-24)
+  <Changes>### 1.4.8 (2026-12-24)
+- **Holiday enhancement.**
+
+### 1.4.7 (2026-12-24)
 - **Holiday enhancement.**
 - **New photos become searchable sooner:** they no longer wait behind a long backlog of follow-up work, so a connected desktop gets photos to process right away.
 - **Secure home address:** it now uses the HTTPS port you chose, instead of always showing 2443.
