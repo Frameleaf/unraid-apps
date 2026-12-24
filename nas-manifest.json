@@ -1,15 +1,15 @@
 {
   "schemaVersion": 3,
-  "tag": "frameleaf-v1.4.5",
-  "sourceCommit": "ae61ea953f7399770eb5c25fef87d6ed398f6c1c",
-  "buildRun": "https://github.com/Frameleaf/frameleaf-app/actions/runs/51283280404",
+  "tag": "frameleaf-v1.4.6",
+  "sourceCommit": "33ea7e15de3decdfbb706cad97fbe184231d3003",
+  "buildRun": "https://github.com/Frameleaf/frameleaf-app/actions/runs/51556103271",
   "images": {
-    "server": "ghcr.io/frameleaf/frameleaf-server@sha256:51808cc124c43d2012eca82619548bb8af69d3975ea7cafe3f0378ae8f506c76",
-    "machineLearning": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:a057bdd282d088afe19b03f846eb23a422774083b5319538318913ca02948218",
+    "server": "ghcr.io/frameleaf/frameleaf-server@sha256:35c520dd04dd4d63fba2275a2dff5a74e1de59aa69110ceacba73353744dd2cb",
+    "machineLearning": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:b8e81cac8118a876e492a0d876596976b5cd2cc2b82edf6a3275598cb2a4dcac",
     "machineLearningVariants": {
-      "cuda": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:569eac748d6ac4d08cfe68c83abea4f4913a6c39e40c2dd56663291ddd135773",
-      "openvino": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:2b935e5e3e02582400763bb655da24962b626137fea50ff25ee469a4b65e3420",
-      "rocm": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:3d70720b6480b6233f9578a234fcc1afa09da0d929a8f2c9c049dbf4cda30a4c"
+      "cuda": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:222bef23a45a7b2ccb434efee14a3af03a66d66015eb5b3d4c6c800f65c52de0",
+      "openvino": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:03bc774401767ce0dd82c9ef1c0bb5ef877d9f5305f1db1cb8f3fb7da4c05aba",
+      "rocm": "ghcr.io/frameleaf/frameleaf-machine-learning@sha256:949e921bb31044297a67932b5833fa1b844050262695210623140a1b93870dbb"
     },
     "machineLearningVariantPlatforms": {
       "cuda": [
