@@ -39,7 +39,11 @@ Model downloads need internet access. Machine learning runs on the CPU by defaul
   <Config Name="Graphics device" Target="/dev/dri" Default="" Description="Optional. For latest-openvino (Intel) or latest-rocm (AMD), enter /dev/dri. Leave blank for the CPU or NVIDIA" Type="Device" Display="always" Required="false" Mask="false"></Config>
   <Config Name="AMD compute device" Target="/dev/kfd" Default="" Description="Optional. For latest-rocm (AMD), enter /dev/kfd as well as the graphics device. Leave blank otherwise" Type="Device" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="NVIDIA GPU" Target="NVIDIA_VISIBLE_DEVICES" Default="" Description="Optional. For latest-cuda, enter all or the GPU UUID shown by the Nvidia Driver plugin, and add --runtime=nvidia to Extra Parameters. Leave blank otherwise" Type="Variable" Display="always" Required="false" Mask="false"></Config>
-  <Changes>### 1.4.9 (2026-12-25)
+  <Changes>### 1.4.10 (2026-12-25)
+- Allow Locked assets in household desktop ML and video duplicate fingerprinting
+- Report Visual Search photo progress without doubling postprocessing follow-up counts
+
+### 1.4.9 (2026-12-25)
 - **Desktop ML stability &amp; multi-wave scheduling:** Avoided the 5-second unclaimed-window backoff loop on saturated desktops, enabled protocol v3 multi-wave queue visibility, added local fallback for eye-score tasks, and hardened wildlife vocabulary batch encoding.
 - **Preserve ML model selections across upgrades:** Pinned explicit ML model choices when saving settings, and on database-managed servers preserved existing admitted CLIP indexes on upgrade so default model updates do not silently requeue smart search. Installations using `FRAMELEAF_CONFIG_FILE` inherit release defaults for omitted fields and should pin `machineLearning.clip.modelName` explicitly in their config file.
 
