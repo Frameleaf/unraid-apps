@@ -50,7 +50,10 @@ Before starting, create the frameleaf network and install frameleaf-postgres fro
   <Config Name="Database password" Target="DB_PASSWORD" Default="" Description="Use the same generated secret configured in PostgreSQL" Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="Machine learning" Target="FRAMELEAF_MACHINE_LEARNING_ENABLED" Default="" Description="Set false when no ML service is installed; leave blank for local, custom or remote ML" Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="Machine learning URL" Target="FRAMELEAF_MACHINE_LEARNING_URL" Default="http://frameleaf-ml:3003" Description="Optional ML container on the frameleaf network" Type="Variable" Display="advanced" Required="false" Mask="false">http://frameleaf-ml:3003</Config>
-  <Changes>### 1.4.10 (2026-12-25)
+  <Changes>### 1.4.11 (2026-12-25)
+- **Descriptions wait for your computer:** when the computer a description was sent to cannot run the chosen model, the photo now waits for a Frameleaf Desktop that can, instead of failing for good.
+
+### 1.4.10 (2026-12-25)
 - Allow Locked assets in household desktop ML and video duplicate fingerprinting
 - Report Visual Search photo progress without doubling postprocessing follow-up counts
 
@@ -710,8 +713,5 @@ Before starting, create the frameleaf network and install frameleaf-postgres fro
 - **Accounts:** deleting a user removes every file they owned.
 - **Manager:** run more than one Frameleaf on the same server.
 - **Docker:** Compose installs start once the database is healthy and keep their project name across upgrades.
-- Security fixes.
-
-### 1.1.12 (2026-10-26)
-- Release details: https://github.com/Frameleaf/frameleaf-app/releases/tag/frameleaf-v1.1.12</Changes>
+- Security fixes.</Changes>
 </Container>

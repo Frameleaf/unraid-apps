@@ -39,7 +39,10 @@ Model downloads need internet access. Machine learning runs on the CPU by defaul
   <Config Name="Graphics device" Target="/dev/dri" Default="" Description="Optional. For latest-openvino (Intel) or latest-rocm (AMD), enter /dev/dri. Leave blank for the CPU or NVIDIA" Type="Device" Display="always" Required="false" Mask="false"></Config>
   <Config Name="AMD compute device" Target="/dev/kfd" Default="" Description="Optional. For latest-rocm (AMD), enter /dev/kfd as well as the graphics device. Leave blank otherwise" Type="Device" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="NVIDIA GPU" Target="NVIDIA_VISIBLE_DEVICES" Default="" Description="Optional. For latest-cuda, enter all or the GPU UUID shown by the Nvidia Driver plugin, and add --runtime=nvidia to Extra Parameters. Leave blank otherwise" Type="Variable" Display="always" Required="false" Mask="false"></Config>
-  <Changes>### 1.4.10 (2026-12-25)
+  <Changes>### 1.4.11 (2026-12-25)
+- **Descriptions wait for your computer:** when the computer a description was sent to cannot run the chosen model, the photo now waits for a Frameleaf Desktop that can, instead of failing for good.
+
+### 1.4.10 (2026-12-25)
 - Allow Locked assets in household desktop ML and video duplicate fingerprinting
 - Report Visual Search photo progress without doubling postprocessing follow-up counts
 
@@ -699,8 +702,5 @@ Model downloads need internet access. Machine learning runs on the CPU by defaul
 - **Accounts:** deleting a user removes every file they owned.
 - **Manager:** run more than one Frameleaf on the same server.
 - **Docker:** Compose installs start once the database is healthy and keep their project name across upgrades.
-- Security fixes.
-
-### 1.1.12 (2026-10-26)
-- Release details: https://github.com/Frameleaf/frameleaf-app/releases/tag/frameleaf-v1.1.12</Changes>
+- Security fixes.</Changes>
 </Container>
