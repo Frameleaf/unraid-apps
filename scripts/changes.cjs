@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Writes the <Changes> changelog that Unraid Community Applications shows for each template,
 // from the "What's improved" section of the Frameleaf GitHub releases of the last DAYS days.
-// Server and ML list frameleaf-v releases; Manager lists manager-v releases, with the notes of
-// the Frameleaf release of the same version (Manager installs that release).
+// Server and ML list frameleaf-v releases; Manager lists manager-v releases, with their
+// own notes, or else those of the Frameleaf release of the same version.
 // Usage: node scripts/changes.cjs releases.json   (releases.json = gh api --paginate .../releases)
 const fs = require('node:fs');
 
@@ -37,7 +37,8 @@ function changes(releases, prefix, now = Date.now()) {
     .filter((r) => now - Date.parse(r.published_at) <= DAYS * 86_400_000)
     .sort(byVersion)
     .map((r) => {
-      const items = notes.get(version(r.tag_name)) ?? [];
+      const own = improved(r.body);
+      const items = own.length > 0 ? own : (notes.get(version(r.tag_name)) ?? []);
       const body = items.length > 0 ? items : [`- Release details: ${r.html_url}`];
       return `### ${version(r.tag_name)} (${r.published_at.slice(0, 10)})\n${body.join('\n')}`;
     })
