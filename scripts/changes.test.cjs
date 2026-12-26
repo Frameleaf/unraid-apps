@@ -18,6 +18,11 @@ test('Manager uses the same-version Frameleaf notes, newest first, inside the wi
     '### 1.3.10 (2026-12-10)\n- Release details: u/manager-v1.3.10\n\n### 1.3.9 (2026-12-10)\n- nine');
 });
 
+test('Manager notes win over the same-version Frameleaf notes', () => {
+  const all = [rel('frameleaf-v1.4.8', "## What's improved\n- server"), rel('manager-v1.4.8', "## What's improved\n- manager")];
+  assert.strictEqual(changes(all, 'manager-v', Date.parse('2026-12-15T00:00:00Z')), '### 1.4.8 (2026-12-10)\n- manager');
+});
+
 test('replaces an old Changes block and escapes XML', () => {
   const xml = apply('<Container>\n  <Changes>old</Changes>\n</Container>\n', '- a & <b>');
   assert.strictEqual(xml, '<Container>\n  <Changes>- a &amp; &lt;b&gt;</Changes>\n</Container>\n');
