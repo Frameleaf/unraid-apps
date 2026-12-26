@@ -69,7 +69,14 @@ This is the official way to install Frameleaf on Unraid. Frameleaf Manager sets 
   <Config Name="Unraid Docker configuration" Target="/run/frameleaf-host/docker.cfg" Default="/boot/config/docker.cfg" Mode="ro" Description="Read-only Unraid appdata and Docker storage configuration." Type="Path" Display="advanced" Required="true" Mask="false">/boot/config/docker.cfg</Config>
   <Config Name="Unraid autostart file" Target="/run/frameleaf-host/unraid-autostart" Default="" Mode="rw" Description="Optional override. Leave blank: Manager automatically discovers and accesses Docker's existing Unraid autostart list for imports and recovery." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Autostart controller path" Target="MANAGER_UNRAID_AUTOSTART" Default="" Description="Optional override for an existing manual autostart mapping. Leave blank for automatic configuration." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
-  <Changes>### 1.4.7 (2026-12-24)
+  <Changes>### 1.4.8 (2026-12-26)
+- **Local HTTPS works without setup:** Manager now opens an HTTPS port for Frameleaf by itself: the port you set, else 2443, else the next free one up to 2462. If Frameleaf is running without one, Manager restarts it once to add it. A stopped Frameleaf gets it the next time it starts. To turn this off, set `FRAMELEAF_HOST_HTTPS_PORT=0`.
+- **Undoing an update keeps your HTTPS port.**
+- **Settings are safer when something can't be read:** if Manager can't load your container settings, it says so and offers Try again, and nothing is saved over them.
+- **Updates are honest:** Manager no longer says you're on the latest version when it couldn't check.
+- **Server Backup shows what really happened:** it tells you when files couldn't be read and aren't in the backup, shows only the backup date you chose, and keeps its place when Manager is slow to answer.
+
+### 1.4.7 (2026-12-24)
 - **Holiday enhancement.**
 - **New photos become searchable sooner:** they no longer wait behind a long backlog of follow-up work, so a connected desktop gets photos to process right away.
 - **Secure home address:** it now uses the HTTPS port you chose, instead of always showing 2443.
@@ -267,12 +274,7 @@ This is the official way to install Frameleaf on Unraid. Frameleaf Manager sets 
 - **Frameleaf Manager (FL-1885):** updates download from Docker Hub, with GitHub's registry as the fallback.
 
 ### 1.3.2 (2026-11-30)
-- **Pets, one animal at a time (FL-1880):** pet recognition now finds each cat, dog, bird and horse in a photo and compares each one on its own, so a photo of two pets gets a suggestion for each, and matches are better with fewer named photos. On Pets, a suggestion shows the animal outlined on its photo and a close-up beside the question. Other species, locked photos, Frameleaf Cloud and Frameleaf Desktop keep the whole-photo comparison. Photos are looked at again the next time pet recognition runs.
-- **Documents album (FL-1878):** the Documents album takes pages of text, not any photo that happens to have a word in it.
-- **iCloud Photos (FL-1877):** your consent choices save while a sync is still listing the library.
-- **Sidebar settings (FL-1879):** the preview under Your sidebar is the sidebar the Library shows.
-- **Today (FL-1883):** the first memory in the Today row keeps its width on days with many memories.
-- **RAW editor (FL-1884):** the preview renders at preview size.
+- **Checking for updates (FL-1875):** Manager asks GitHub for the list of releases at most once in ten minutes, and each check uses one request where it used three. If GitHub's hourly allowance for your network address runs out, Manager keeps showing the last list it got and says when the allowance comes back, in place of "GitHub returned HTTP 403".
 
 ### 1.3.1 (2026-11-30)
 - **Albums in the sidebar (FL-1836):** the sidebar lists every album again, nested as on the Albums page, below Pinned and Recent. Drag an album to reorder it or put it inside another, and drag photos from the library onto any album. A pinned album opens to show the albums inside it.
@@ -295,7 +297,9 @@ This is the official way to install Frameleaf on Unraid. Frameleaf Manager sets 
 - **Polish and iCloud (FL-1870):** clearer wording and tidier layouts across the Library, albums, search, sharing, Settings, Studio and Manager; the phone upload menu and Clients pages fit the screen; search looks in all text when smart search is off; invite lists show names, not email addresses; iCloud imports no longer pause between photos at one download at a time.
 
 ### 1.2.29 (2026-11-26)
-- Release details: https://github.com/Frameleaf/frameleaf-app/releases/tag/manager-v1.2.29
+- Recovery points no longer pile up. Manager now keeps the 5 newest and removes older ones on its own after each new point and when it starts.
+- You can delete a recovery point yourself from Backups → Recovery points. Manager asks for your password first, because a deleted point can't be brought back.
+- The point Manager needs to undo the last update is marked "Kept to undo the last update" and can't be deleted while undo is offered.
 
 ### 1.2.28 (2026-11-25)
 - **iCloud review you can actually use (FL-1749):** open a photo to see the iCloud copy beside the one in your library, why it needs a look, only the details that differ, and exactly what Accept and Later do. Photos already in your library link by themselves instead of waiting for review, and the rest show a thumbnail.
@@ -666,8 +670,5 @@ This is the official way to install Frameleaf on Unraid. Frameleaf Manager sets 
 - Release details: https://github.com/Frameleaf/frameleaf-app/releases/tag/manager-v0.2.16
 
 ### 0.2.15 (2026-10-30)
-- Release details: https://github.com/Frameleaf/frameleaf-app/releases/tag/manager-v0.2.15
-
-### 0.2.14 (2026-10-27)
-- Release details: https://github.com/Frameleaf/frameleaf-app/releases/tag/manager-v0.2.14</Changes>
+- Release details: https://github.com/Frameleaf/frameleaf-app/releases/tag/manager-v0.2.15</Changes>
 </Container>
