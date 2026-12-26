@@ -39,7 +39,20 @@ Model downloads need internet access. Machine learning runs on the CPU by defaul
   <Config Name="Graphics device" Target="/dev/dri" Default="" Description="Optional. For latest-openvino (Intel) or latest-rocm (AMD), enter /dev/dri. Leave blank for the CPU or NVIDIA" Type="Device" Display="always" Required="false" Mask="false"></Config>
   <Config Name="AMD compute device" Target="/dev/kfd" Default="" Description="Optional. For latest-rocm (AMD), enter /dev/kfd as well as the graphics device. Leave blank otherwise" Type="Device" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="NVIDIA GPU" Target="NVIDIA_VISIBLE_DEVICES" Default="" Description="Optional. For latest-cuda, enter all or the GPU UUID shown by the Nvidia Driver plugin, and add --runtime=nvidia to Extra Parameters. Leave blank otherwise" Type="Variable" Display="always" Required="false" Mask="false"></Config>
-  <Changes>### 1.4.11 (2026-12-25)
+  <Changes>### 1.4.12 (2026-12-26)
+- **Large album collections open much faster:** Add to album, Move, album pages, Albums and Sharing no longer wait for every album's full details. On the Albums page, names, counts and dates appear first, and covers and menus follow.
+- **Search finds every album:** searching by name now looks through all your albums, not only the first 60.
+- **Lighter iCloud downloads:** Frameleaf no longer rechecks every album every few seconds while photos download from iCloud.
+- **Faster search by meaning:** results come back sooner on large libraries, and the search index is loaded when Frameleaf starts.
+- **Large sharing jobs finish:** copying or removing a large shared library no longer stops after the first 100 items. Work that was already stuck continues after the update.
+- **Shared Spaces deliver what they should:** albums linked to a space reach syncing members again, and photos that were missed are found and delivered.
+- **Sensitive and Locked photos stay private in Shared Spaces:** when a photo becomes Locked or is flagged as sensitive, copies members already have now lock behind their own PIN, and unlock once it can be shown again. Copies delivered earlier are checked when the server starts.
+- **Print orders:** if a paid order can't be made, Frameleaf now reports it so it can be cancelled and refunded. Refunded and cancelled orders show as stopped, with the reason.
+- **Buddy Backup:** large backups can finish their final check, and damaged files are sent again. Both servers need this version.
+- **More reliable Studio, Locked items, automations and restores:** many fixes for exports, for locking and unlocking at the same time, and for work interrupted by a restart.
+- **iCloud keeps syncing after a shared library is deleted:** a deleted iCloud Shared Library or Shared Album no longer stops the rest of your photos from syncing.
+
+### 1.4.11 (2026-12-25)
 - **Descriptions wait for your computer:** when the computer a description was sent to cannot run the chosen model, the photo now waits for a Frameleaf Desktop that can, instead of failing for good.
 
 ### 1.4.10 (2026-12-25)
