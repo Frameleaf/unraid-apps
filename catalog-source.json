@@ -3,6 +3,6 @@
   "sourceCommit": "1566a32879983bc62463a9d699be3e8aca82be49",
   "sourcePath": "packaging/nas",
   "managerRelease": "manager-v1.4.8",
-  "applicationSourceCommit": "d02c1818a2b2a7bc5cd0bf9c315641c283edaadd",
-  "applicationRelease": "frameleaf-v1.4.12"
+  "applicationSourceCommit": "bd2b34714c05942648b573299c0252298273ed6a",
+  "applicationRelease": "frameleaf-v1.4.13"
 }

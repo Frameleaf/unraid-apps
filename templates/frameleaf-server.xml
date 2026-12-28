@@ -50,7 +50,35 @@ Before starting, create the frameleaf network and install frameleaf-postgres fro
   <Config Name="Database password" Target="DB_PASSWORD" Default="" Description="Use the same generated secret configured in PostgreSQL" Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="Machine learning" Target="FRAMELEAF_MACHINE_LEARNING_ENABLED" Default="" Description="Set false when no ML service is installed; leave blank for local, custom or remote ML" Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="Machine learning URL" Target="FRAMELEAF_MACHINE_LEARNING_URL" Default="http://frameleaf-ml:3003" Description="Optional ML container on the frameleaf network" Type="Variable" Display="advanced" Required="false" Mask="false">http://frameleaf-ml:3003</Config>
-  <Changes>### 1.4.12 (2026-12-26)
+  <Changes>### 1.4.13 (2026-12-28)
+- **Remove and Generate keep working when a computer can't:** if a connected Frameleaf Desktop can't finish a Remove, the server does it. Generate does the same when the server has a suitable graphics card.
+- **Presets keep your colours:** applying a preset saved in an earlier version no longer removes a photo's own tone curve and colour adjustments.
+- **Sharing:** removing shared copies no longer takes photos you also added yourself.
+- **Longer movies in Studio:** movies can run 5 minutes, draw from the whole year and prefer outdoor shots.
+- **Prints:** a clearer checkout, and only the edit you ordered is printed.
+- **Steadier under load:** fewer database lock timeouts, and iCloud repairs now finish.
+- **Less tidying on a quiet server:** Frameleaf no longer rereads its whole list of finished jobs every half minute when there is nothing in it to remove.
+- **Missing and damaged photos find their files:** Library Care compares files it finds on the drive, and files in Unused files, with missing and damaged photos first, and puts exact matches back with their albums and edits kept. A photo you permanently deleted doesn't come back.
+- **Safer clean-up:** File checks no longer deletes a whole list of files or moves a whole list of photos to Trash. You still can, one at a time.
+- **Missing photos counted by themselves:** File checks shows how many photos and videos are missing, apart from XMP files and previews that Frameleaf can make again.
+- **Undo says why it can't:** when another photo uses the same file, Frameleaf tells you, and opens that photo if it's yours.
+- **Back up the `encoded-video` folder too:** it can hold the video half of motion photos, which can't be made again.
+- **Quiet when nothing is happening:** Frameleaf no longer looks through the whole library for landmarks every night and at every start. It looks at the photos that changed, and at the whole library only the first time and after a photo with a location is added, changed or removed. A look through the whole library that was stopped carries on where it stopped, unless a photo with a location changed meanwhile.
+- **Large iCloud libraries finish:** once every download is done, a sync no longer stays at 100% for days while it sorts out Live Photos, edits and stacks.
+- **Lighter when idle:** the server uses less processor and database time once processing is finished.
+- **HDR for more iPhone photos:** photos with very deep reds now get their HDR copies.
+- **Stacking large selections:** you can stack more than 100 photos when some came from iCloud, and when a stack can't be made Frameleaf says why.
+- **Albums:** right-click works on photos in an album that holds other albums, and adding photos that are already in the album no longer shows an error.
+- **Memories:** removing an item while a memory plays keeps you in the player.
+- **Studio:** named people show in the Library panel's filters in large libraries.
+- **Shared people:** a person copied to a partner or shared space uses the same face picture instead of having it made again.
+- **Print orders:** checkout asks you to accept the Photo Printing Terms and confirm you have the rights to the photos.
+- **Locked items:** housekeeping no longer reports a failure when one file can't be read.
+- **Backup:** a backup tries once more when the database changes a table while it is being read.
+- **Smart search for the phone apps:** the server can give the phone apps what they need to run smart search themselves, including offline.
+- **About Frameleaf:** the credits for the software Frameleaf includes are now in Acknowledgements.
+
+### 1.4.12 (2026-12-26)
 - **Large album collections open much faster:** Add to album, Move, album pages, Albums and Sharing no longer wait for every album's full details. On the Albums page, names, counts and dates appear first, and covers and menus follow.
 - **Search finds every album:** searching by name now looks through all your albums, not only the first 60.
 - **Lighter iCloud downloads:** Frameleaf no longer rechecks every album every few seconds while photos download from iCloud.
@@ -700,19 +728,5 @@ Before starting, create the frameleaf network and install frameleaf-postgres fro
 - **Search and tags:** AI descriptions no longer add filler tags, and the Tag dialog offers your existing tags.
 - **Imports and libraries:** Google Takeout progress counts unique photos, older nested albums carry over, and first library scans show the right counts and size.
 - **Save to Frameleaf extension:** signs in with your Frameleaf account and opens the saved link.
-- **Reliability:** interrupted background jobs retry, the server waits for upgrades to finish safely, and the backup page shows a failed snapshot.
-
-### 1.1.16 (2026-10-28)
-- **Buddy Backup:** blocked peers receive a clear refusal while retained encrypted backups stay intact.
-- **Workflow rules:** run rules on a schedule or on demand, with saved batch progress.
-- **External editors:** export selected photos together, match returned files, and import them as versions.
-- **Activity:** more accurate background-work progress, refreshed queues after resuming, and clearer failed-scan status.
-- **Computers and Studio:** clearer connection status, graphics-card checks, and speed-test feedback.
-
-### 1.1.15 (2026-10-27)
-- **Backup recovery:** offline database recovery prepares the replacement database and folders automatically.
-- **Backup downloads:** slow reads no longer crash the server.
-- **Quiet hours:** schedule heavy background work for the overnight window.
-- **Adding people:** clearer storage allowances, duplicate-email feedback and sign-in email offered only after email setup.
-- **AI pricing:** cost estimates account for advertised promotional rates.</Changes>
+- **Reliability:** interrupted background jobs retry, the server waits for upgrades to finish safely, and the backup page shows a failed snapshot.</Changes>
 </Container>
