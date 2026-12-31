@@ -2,10 +2,10 @@
 
 ## Frameleaf
 
-The `frameleaf-*.jpg` screenshots are the web app screenshots published on
+The `frameleaf-*.jpg` screenshots are the Frameleaf 2.0 web app screenshots published on
 [frameleaf.app](https://frameleaf.app/apps/web/) and in the Frameleaf/frameleaf-app README,
-converted to 1600x1000 JPEG on 2026-12-21 because Community Apps only proxies GitHub-hosted
-images. They show demonstration data: the sample family library, real photographs used
+converted to 1600x1000 JPEG on 2026-12-31 because Community Apps only proxies GitHub-hosted
+images. They show demonstration data: the curated family library, real photographs used
 under a commercial stock licence.
 
 - `frameleaf-library.jpg`: library in the web app.
