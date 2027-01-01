@@ -3,7 +3,7 @@
   <Repository>ghcr.io/frameleaf/frameleaf-postgres:19.0-pgvector0.8.7@sha256:2f2403e2215ffbdec795220b63fd0c8bbbf52f5dc6114e2e2f7ecf651c95fde7</Repository>
   <Registry>https://github.com/orgs/Frameleaf/packages/container/package/frameleaf-postgres</Registry>
   <Shell>sh</Shell>
-  <DefaultTagDescription>The PostgreSQL 19 image of Frameleaf frameleaf-v1.4.13</DefaultTagDescription>
+  <DefaultTagDescription>The PostgreSQL 19 image of Frameleaf frameleaf-v2.0.1</DefaultTagDescription>
   <Network>frameleaf</Network>
   <Privileged>false</Privileged>
   <Project>https://frameleaf.app</Project>
@@ -33,7 +33,11 @@ New to self-hosting? Install Frameleaf Manager instead: it sets up the database,
   <Config Name="Database name" Target="POSTGRES_DB" Default="frameleaf" Description="Must match frameleaf-server's Database name" Type="Variable" Display="advanced" Required="true" Mask="false">frameleaf</Config>
   <Config Name="Data checksums" Target="POSTGRES_INITDB_ARGS" Default="--data-checksums" Description="Used once, when the database is first created; keep this value" Type="Variable" Display="advanced" Required="true" Mask="false">--data-checksums</Config>
   <Config Name="Data directory" Target="PGDATA" Default="/var/lib/postgresql/19/docker" Description="Where PostgreSQL 19 keeps its files inside the database folder; keep this value" Type="Variable" Display="advanced" Required="true" Mask="false">/var/lib/postgresql/19/docker</Config>
-  <Changes>### 1.4.13 (2026-12-28)
+  <Changes>### 2.0.1 (2027-01-01)
+- **Signed-in X video downloads:** updated the built-in media downloaders (`gallery-dl` and `yt-dlp`) so signed-in X video downloads work reliably again.
+- **Cleaner search and album locking:** hidden Live Photo motion videos stay out of search results by default, and Lock album is limited to regular albums.
+
+### 1.4.13 (2026-12-28)
 - **Remove and Generate keep working when a computer can't:** if a connected Frameleaf Desktop can't finish a Remove, the server does it. Generate does the same when the server has a suitable graphics card.
 - **Presets keep your colours:** applying a preset saved in an earlier version no longer removes a photo's own tone curve and colour adjustments.
 - **Sharing:** removing shared copies no longer takes photos you also added yourself.
@@ -693,23 +697,5 @@ New to self-hosting? Install Frameleaf Manager instead: it sets up the database,
 - **Moving to Frameleaf:** groundwork for bringing your library over from PhotoPrism, LibrePhotos, Photoview, Piwigo, Lychee, PiGallery2, Nextcloud Photos and Ente, keeping albums, favourites, edited details and sign-ins where possible, with every original checked byte for byte.
 - **Library care:** File checks buttons take you straight to the problem and show original file names.
 - **Frameleaf Manager:** now installs on HexOS, and Live Photos' hidden video halves are verified when copied to a desktop.
-- **Tools:** Android direct updates were removed; install and update the Android app from its store.
-
-### 1.1.19 (2026-11-01)
-- **Photo locations:** run an optional Cloud AI job from Library care to identify businesses and venues near your photos. Review an estimate, choose a photo or spending limit, and pay $5 per 1,000 checked photos from AI credit. Unused reserved credit is released when the job settles.
-- **Photo info:** suggested locations include Google attribution and a Maps link. Only GPS coordinates and available accuracy are uploaded; photo files stay on your server. Owners can dismiss suggestions without changing recorded GPS data.
-
-### 1.1.18 (2026-10-31)
-- **Upgrades:** servers that stopped starting after updating to 1.1.17 now start again and finish the upgrade. Your photos and library weren't affected.
-- **Studio websites:** build a photography website from six templates, edit it live, and receive client inquiries.
-
-### 1.1.17 (2026-10-30)
-- **Studio:** add clips from your library inside Studio, stabilise shaky clips, clean up voice, and cut out the subject in a video; exports and Make a movie renders finish more reliably.
-- **Boards:** add notes and annotations, download a board with an optional library file, and import from an Eagle library.
-- **Videos:** seek-bar preview thumbnails with live scrubbing, and duplicate videos are compared across their whole timeline.
-- **Folder layout:** clearer settings and preview, and empty upload folders are tidied up after originals move.
-- **Search and tags:** AI descriptions no longer add filler tags, and the Tag dialog offers your existing tags.
-- **Imports and libraries:** Google Takeout progress counts unique photos, older nested albums carry over, and first library scans show the right counts and size.
-- **Save to Frameleaf extension:** signs in with your Frameleaf account and opens the saved link.
-- **Reliability:** interrupted background jobs retry, the server waits for upgrades to finish safely, and the backup page shows a failed snapshot.</Changes>
+- **Tools:** Android direct updates were removed; install and update the Android app from its store.</Changes>
 </Container>

@@ -664,11 +664,5 @@ This is the official way to install Frameleaf on Unraid. Frameleaf Manager sets 
 - **Moving to Frameleaf:** groundwork for bringing your library over from PhotoPrism, LibrePhotos, Photoview, Piwigo, Lychee, PiGallery2, Nextcloud Photos and Ente, keeping albums, favourites, edited details and sign-ins where possible, with every original checked byte for byte.
 - **Library care:** File checks buttons take you straight to the problem and show original file names.
 - **Frameleaf Manager:** now installs on HexOS, and Live Photos' hidden video halves are verified when copied to a desktop.
-- **Tools:** Android direct updates were removed; install and update the Android app from its store.
-
-### 0.2.16 (2026-10-31)
-- Release details: https://github.com/Frameleaf/frameleaf-app/releases/tag/manager-v0.2.16
-
-### 0.2.15 (2026-10-30)
-- Release details: https://github.com/Frameleaf/frameleaf-app/releases/tag/manager-v0.2.15</Changes>
+- **Tools:** Android direct updates were removed; install and update the Android app from its store.</Changes>
 </Container>
