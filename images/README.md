@@ -23,7 +23,8 @@ under a commercial stock licence.
 - `frameleaf-backups.jpg`: Cloud backup.
 - `frameleaf-computers.jpg`: computers that share the work.
 - `frameleaf-command-center.jpg`: the Command Center overview.
-- `frameleaf-apple-tv.jpg`: Frameleaf Home on Apple TV.
+- `frameleaf-mobile.jpg`: Frameleaf 2.0 on iPhone and Android (framed device mockups).
+- `frameleaf-apple-tv.jpg`: Frameleaf Home on Apple TV (framed TV mockup).
 
 ## Frameleaf Manager
 
