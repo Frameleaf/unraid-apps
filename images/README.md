@@ -28,15 +28,14 @@ under a commercial stock licence.
 
 ## Frameleaf Manager
 
-These screenshots show the Manager 1.2.3 interface, built from
-Frameleaf/frameleaf-app commit `ea95579f96aff8c85c832c305cb4716e910b2eaf`.
-They were captured in a browser on 2026-11-03 using the explicit demo data from
-that commit's `manager/test/ui-browser.mjs`. No production instance, customer
-media, credentials or private host configuration was used.
+These screenshots show Frameleaf Manager in the 2.0 look, first released in Manager 1.4.9.
+They come from `packaging/nas/hexos/frameleaf/` in Frameleaf/frameleaf-app and use
+demonstration data. No production instance, customer media, credentials or private host
+configuration was used.
 
 - `manager-overview.jpg`: library overview, metrics and managed services.
-- `manager-storage.jpg`: mounted media storage and access modes.
-- `manager-backups.jpg`: encrypted database recovery points and media exclusion.
+- `manager-storage.jpg`: where photos, the database and thumbnails are kept.
+- `manager-backups.jpg`: recovery points, which copy the database and not the photos.
 
 Displayed counts, paths, service states and application releases are examples.
 They do not establish application release availability or physical Unraid
