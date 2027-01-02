@@ -2,75 +2,75 @@
   "schemaVersion": 1,
   "component": "frameleaf-manager",
   "repository": "Frameleaf/frameleaf-app",
-  "tag": "manager-v1.4.8",
-  "image": "ghcr.io/frameleaf/frameleaf-manager@sha256:e31e8e93fcb9cdba3c9189ad402662fa356bf8f141a46a58855641e22a9d3e76",
-  "sourceCommit": "1566a32879983bc62463a9d699be3e8aca82be49",
-  "buildRun": "https://github.com/Frameleaf/frameleaf-app/actions/runs/51908288126",
+  "tag": "manager-v1.4.9",
+  "image": "ghcr.io/frameleaf/frameleaf-manager@sha256:104487380d11168eb9f453ed145260006cf18ddb9727f6669f815bbfe5ccf08f",
+  "sourceCommit": "886b1b4b9f28b6008fe5b2dd8ecd7fd5a940f006",
+  "buildRun": "https://github.com/Frameleaf/frameleaf-app/actions/runs/53299657416",
   "architectures": [
     {
-      "sourceCommit": "1566a32879983bc62463a9d699be3e8aca82be49",
+      "sourceCommit": "886b1b4b9f28b6008fe5b2dd8ecd7fd5a940f006",
       "repository": "Frameleaf/frameleaf-app",
-      "runId": "51908288126",
+      "runId": "53299657416",
       "runAttempt": "1",
       "architecture": "amd64",
-      "digest": "sha256:cf491186182d14ad16a2a76c49383f1e4ff8e0ece220ea5e52fad83cbbca3776",
-      "configDigest": "sha256:a4b45143b7a31c75a131aa9a45bb89dfbfb27327ec302a71ae98a14eb6e0158f",
+      "digest": "sha256:0170865c57127fb952ed0b31f0d25970343da08b20aabce19427d70adadd4593",
+      "configDigest": "sha256:b7366510fedc14e6cd964fc1f7a3143d9023f27ea662a826a870fa7018f5e63e",
       "rootfsDiffIds": [
         "sha256:5b11032656790007429937b1b817bd11c005fbae30d9dc7733e7fadbe47c8f92",
         "sha256:9dbb12d4226d543ad8f91cd6be7be7869c1c725ac9fca872d3d33ab80a801e53",
         "sha256:907c5911778d2d66f490df81e8c6f0d726889665e92f88f496bfc98450b39ab4",
         "sha256:baabbd1a952be84d36583d74b35a8f184c2b31358fe35b7087719986e71d9fbe",
-        "sha256:1fba8f707c98bb248f02148b7cdaf5cb303808686883c017ee5f3f729bcc7f14",
-        "sha256:a4ce7460f90b18428c5174c34cf7eb977092ae00a66535a45540de038f37cdff",
-        "sha256:84709a925b131b00464cb3a928e1b329dc1ec12ec3fcaae740adc71027095509",
-        "sha256:548ae1ab346d067e7481d51fee33c371289c21f671ce18d00ee9c099bef70877",
-        "sha256:4e051f3589d8cd20c73c375e46ec024661b922407e4093bb5162fda0339eea0f",
-        "sha256:bff1cef693b8e1e551f80b4ee6bab448cafafd5d176a27f91f10702fcad95252",
-        "sha256:1035946cc4df02253180b9c5f8ab388d54cfbda740f7779e38b68b361a5e0ac0",
-        "sha256:6fa59d863e546f3220c311eee7b74ee18fd5ec48dec25ff4c981b3caf93191b2",
-        "sha256:6a35cb16d7d51f22305d5a799020d25eab945bb9be7dec43e62e8571d011ca94",
-        "sha256:99bdc34aadebe0faf7db59a1f716d82f2cb8f8df4a961c9895d862a74bda1314"
+        "sha256:f4f1da63cfeb391c49f7cc57934ca399d9240a2c1634ad82f2e7077df02d22ff",
+        "sha256:92aa4a626c7239e2012afef74e70e190b19555bfa05f743a4e4326e109784f19",
+        "sha256:4d1d60ac333907c1e82d31d323043f233c4d5f3cc47cb197d875505aa9d79c89",
+        "sha256:c3b25b21be1b3d00efb26dc1bb99faccedaed7106de87a6737dee31ed781a1a4",
+        "sha256:195982eba3e458ed488e8c3b17a0f70b77d8210621550102c2703b4fe2e6a3ae",
+        "sha256:7f8332b15739c7434faac1ddee9254a7525d9150e255bb3ca5c7d38b89bb3f25",
+        "sha256:d2ad06167e1b07189e33d9b657b31da99da2bb4bac9688bf1779ed2237f82588",
+        "sha256:a05282e8984b0145c7e4c9d9bd2bd459eb7219751f01d9679ded9c5b16a71984",
+        "sha256:9b3a553ad656532cd03173a5a978e706083e0912bfe533377b1e4f8276c5d9ba",
+        "sha256:8cbe1ee86faa0d28a6d5d4f7c79674e097c2c9443cc5b6800ac07195d36c0f7c"
       ],
-      "archiveSha256": "a4462ad8d7fdb1aa82e68c15d5e6d8449b13b12870672f468fe8ae93a02b571c",
+      "archiveSha256": "8f20166e18d629b0362545767051fa609a405137492fac42eaa218aa1bf4c4f6",
       "smoke": "passed"
     },
     {
-      "sourceCommit": "1566a32879983bc62463a9d699be3e8aca82be49",
+      "sourceCommit": "886b1b4b9f28b6008fe5b2dd8ecd7fd5a940f006",
       "repository": "Frameleaf/frameleaf-app",
-      "runId": "51908288126",
+      "runId": "53299657416",
       "runAttempt": "1",
       "architecture": "arm64",
-      "digest": "sha256:171cc473b6bca1e7b802859d34cf71a1c0e9a21d7160b10853befafa911883b4",
-      "configDigest": "sha256:277b3af49dec996ff26eb53d2c6fadbcff790340b18467ebd00d091b267ab7e5",
+      "digest": "sha256:0a9afaae1d310bc8230b9497de04dc6c220d12af074b1ff57f655c68f0d6110e",
+      "configDigest": "sha256:218daca2e94d92e1b819f9a1a64afc50fbedd485aba99421ea718195ca4ea050",
       "rootfsDiffIds": [
         "sha256:5de7abcf0b931c66a9dd4d75fc69ae8b34866bcb2adf1e550e9a12a3bd156879",
         "sha256:f590fb456ee0050e5b334ae0ea008a714f995acaefa305cb39a95ed3a58b242d",
         "sha256:f132eba4a9ab1184b90ac9969013489824d251cf13e03f0bf9661f7c490d7a9d",
         "sha256:00b32965c7fbaa09cba2b71646cf2a3833c4392afa110eb254badb4a60ea41a7",
-        "sha256:cf2f3095a167274e65aa1ac43e4a8f57b7451e493a101d35d44d17576cb1f945",
-        "sha256:8c0edeb60a09b5f54c3bac5838834d8437a61ef10e3c035ea1db07289ef04324",
-        "sha256:c9900e92f1e4db0feeedd8f067509b5ffebd2f5c9940457cee5efc1962940f5f",
-        "sha256:78b12d50d70118639abc312fd1697482b6c38f0894861fc91e8c9a8f7134e7ea",
-        "sha256:8172868dc0322857967aa10494b0600dd70bf86a42d449213c26e7cf09b3d0c9",
-        "sha256:ee3e7b99ce043dafe13bb80480477565fbaebb35dc6d74b0cd50c373b19d5bcc",
-        "sha256:7a739a17ae856afc6fd1ef78bdf0c4a069cff42169d89f61558953692780ed88",
-        "sha256:914d339c21e2ce098d1ee8d3d7c5b9ee9dc85d88b68037fe17929cb86efeb86e",
-        "sha256:fb2ce91b442a8651a26aa7ef40e6edefd0e3a75d89e6d33c472ab9776cbdebf7",
-        "sha256:28bb7dc33e278ee6fd168ba08a2ac69eb2ceec9d005dc9c60229f5c08e5cd15f"
+        "sha256:c635b0a0dc3c6a69badc5339ab562b1cc672b87864beeecc0cc5c204c4a84ce5",
+        "sha256:ad084484f9ba404f0912c0db16ea2aefcb56fbca462ff89bd3e87b3e9786fac1",
+        "sha256:58c31566d82446486b73b21b524a3bd0c415aea2a14a367f02a826167d9cab00",
+        "sha256:22baa4ed6f75a669866c3c38c2b0c7d7ee0716a673ab0a9fcfc6fd5a0590355a",
+        "sha256:07bb76a5dcc4830275dc75a6d27f10334c4efe275846fd438483f6d30394211a",
+        "sha256:d6d66b06727b66ea17dd849840b34902e333d04863ca39298608cfa22a5c7426",
+        "sha256:5b61e4bd375994e15eaedbbee8c6af395b0bec93c3eab04e69d08947ac8460f4",
+        "sha256:c2dc9146fa3f7f50edec1af80c46ca22bca44cca866dc6f0a682fe05df707373",
+        "sha256:096ff308a4b6bb8107b029ab48ca597028b216e097154ce6b9e4336ac805c09f",
+        "sha256:d3f3ed9c6ae4b41cf6fc62a278421c63d2c826ac3bfcbfb55febde785267ed8f"
       ],
-      "archiveSha256": "2abdf93abca2da75a09cdb9362990645bd795c146271506d6b21e7d709494952",
+      "archiveSha256": "712aef19e1a6e6b33adad6d38ac453d3b909e1c61ff27d6f170ef52c4f4bb94e",
       "smoke": "passed"
     }
   ],
   "installers": {
     "schemaVersion": 1,
-    "sourceCommit": "1566a32879983bc62463a9d699be3e8aca82be49",
-    "tag": "manager-v1.4.8",
-    "image": "ghcr.io/frameleaf/frameleaf-manager@sha256:e31e8e93fcb9cdba3c9189ad402662fa356bf8f141a46a58855641e22a9d3e76",
+    "sourceCommit": "886b1b4b9f28b6008fe5b2dd8ecd7fd5a940f006",
+    "tag": "manager-v1.4.9",
+    "image": "ghcr.io/frameleaf/frameleaf-manager@sha256:104487380d11168eb9f453ed145260006cf18ddb9727f6669f815bbfe5ccf08f",
     "files": [
       {
         "name": "frameleaf-manager.xml",
-        "sha256": "94f49e687477535c56dc3488e695c736970cc351ad3f798e2c63f7bc6af5b382"
+        "sha256": "3c74bd70d825f716a00f32964e7c5ab6360eadaa736bf6ea3c494b8b7d964541"
       },
       {
         "name": "frameleaf-manager.compose.yaml",
@@ -78,7 +78,7 @@
       },
       {
         "name": "frameleaf-manager.hexos.json",
-        "sha256": "a180cafd002b1f81e00d04149fc74f2503705b4d7f28c754b24bcab27d5a874d"
+        "sha256": "87d4b19f115f237cdcae0ac579c9eca351579bd67ca3f26c27cb1b4396f989de"
       }
     ]
   }

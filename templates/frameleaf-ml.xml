@@ -679,29 +679,5 @@ Model downloads need internet access. Machine learning runs on the CPU by defaul
 ### 1.2.3 (2026-11-04)
 - **Fresh installation.** Start Frameleaf Library 1.2.3 with a new database. This version establishes the baseline for future upgrades. Databases created by 1.2.2 or earlier cannot be upgraded to 1.2.3.
 - **Library imports.** More photo-library imports preserve ownership, ratings, albums and metadata. Unrated photos stay unrated.
-- **Desktop wallet.** Frameleaf Desktop can read whether automatic AI credit top-up is enabled when it connects to a linked Library.
-
-### 1.2.2 (2026-11-03)
-- **Faster moves to Frameleaf:** an imported library opens as soon as its photos and albums are in, instead of after every file has been read. Files are checked in the background, and a bar at the top of the screen shows what is still running, with Pause and Details. Thumbnails are made while the check runs; smart search and faces start when it finishes. Anything that doesn't match is kept and listed in Library care.
-- **A finishing touch:** when everything has been set up, Frameleaf tells you your library is ready, with a small celebration.
-- **Bringing your library over:** imports from LibrePhotos and PhotoPrism keep stacks, Live Photos, protected details and shared originals, and large LibrePhotos libraries import completely.
-- **Downloads:** archives keep every original, including both halves of a Live Photo.
-- **Albums:** a new album made from an album inside a collection now goes in the same collection.
-- **Library:** the library updates straight away after you stack or unstack photos.
-- **Frameleaf Manager:** can be managed over plain HTTP on your home network when you choose to, recovers from an update whose release was withdrawn, and sets up Unraid autostart on its own.
-- **NAS packages:** TrueNAS packaging and the NAS catalogue listings are complete.
-- **Studio and Cloud:** Studio tools start on desktop platforms, and Frameleaf Cloud work can ask for a bigger GPU when it needs one.
-
-### 1.2.1 (2026-11-02)
-- **Locked encryption:** you can now encrypt your Locked folder with a PIN or a passphrase, with a recovery key in case you forget it. Backups and restores keep encrypted items intact.
-- **A cleaner look:** Library, Settings, Studio, Activity, Tags and Clients websites have more breathing room, clearer wording and tidier dialogs. Clicking a photo in Work shows it in the info panel; a second click opens it.
-- **Magic albums:** albums can suggest more photos from the same trip, and Frameleaf can date undated photos by matching nearby shots, including by the outfits people are wearing.
-- **Landmarks:** places are recognised from nearby photos as well as GPS, so more photos get a landmark.
-- **Studio:** editing, export, progress and audio improvements.
-- **Photo times:** capture and upload times show in the right time zone, and times you set by hand are kept when photo details are refreshed.
-- **Big libraries:** the timeline stays fast and selection stays reliable in libraries with a million photos or more.
-- **Moving to Frameleaf:** groundwork for bringing your library over from PhotoPrism, LibrePhotos, Photoview, Piwigo, Lychee, PiGallery2, Nextcloud Photos and Ente, keeping albums, favourites, edited details and sign-ins where possible, with every original checked byte for byte.
-- **Library care:** File checks buttons take you straight to the problem and show original file names.
-- **Frameleaf Manager:** now installs on HexOS, and Live Photos' hidden video halves are verified when copied to a desktop.
-- **Tools:** Android direct updates were removed; install and update the Android app from its store.</Changes>
+- **Desktop wallet.** Frameleaf Desktop can read whether automatic AI credit top-up is enabled when it connects to a linked Library.</Changes>
 </Container>
