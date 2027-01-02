@@ -15,7 +15,7 @@ under a commercial stock licence.
 - `frameleaf-places.jpg`: places and landmarks.
 - `frameleaf-memories.jpg`: the memory player.
 - `frameleaf-family-archive.jpg`: splitting a scan into photos.
-- `frameleaf-editor.jpg`: enhance and repair in the photo editor.
+- `frameleaf-editor.jpg`: enhance and repair in the photo editor (retaken 2027-01-01).
 - `frameleaf-generate.jpg`: bringing someone in from another photo.
 - `frameleaf-studio.jpg`: Studio timeline editing.
 - `frameleaf-boards.jpg`: Boards filtered by colour.
